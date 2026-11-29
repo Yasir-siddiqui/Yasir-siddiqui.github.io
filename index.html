@@ -3,96 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ee">
-  <meta name="description" content="Yasir — travel, motorcycles, photography and stories from the road.">
+  <meta name="theme-color" content="#171815">
+  <meta name="description" content="Yasir — roads, places, two wheels and stories collected along the way.">
   <title>YASIR — Beyond the Feed</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="https://w.behold.so/widget.js"></script>
 </head>
 <body>
-  <main class="landing" id="home">
+  <main class="stage">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
     <header class="topbar">
-      <a class="wordmark" href="#home">Y<span>.</span></a>
-      <span class="top-label">PERSONAL JOURNAL / INDIA</span>
-      <a class="top-follow" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
+      <a class="monogram" href="./" aria-label="Yasir home">Y<span>.</span></a>
+      <div class="top-center"><span class="live-dot"></span> AN INDEPENDENT FIELD JOURNAL</div>
+      <a class="top-link" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer">FOLLOW THE JOURNEY <span>↗</span></a>
     </header>
 
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">TRAVEL · TWO WHEELS · STORIES</p>
+        <div class="eyebrow"><span>01</span><i></i> TRAVEL · TWO WHEELS · STORIES</div>
+        <p class="intro-line">THE WORLD IS BIGGER THAN THE SCREEN.</p>
         <h1>Beyond<br>the <em>Feed.</em></h1>
-        <p class="lede">Roads taken. Places remembered. Stories gathered.<br>A little space for everything beyond the scroll.</p>
-        <div class="hero-buttons">
-          <button class="primary-btn" data-panel="instagram">Explore my posts <span>↗</span></button>
-          <button class="secondary-btn" data-panel="about">A little about me <span>↗</span></button>
+        <p class="description">I'm Yasir — a traveller, motorcyclist and curious observer. Drawn to old cities, open roads and the stories hiding in between.</p>
+        <div class="cta-row">
+          <a class="cta cta-primary" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer">
+            <span class="cta-icon">◎</span><span><small>EXPLORE MY WORLD</small><strong>Instagram</strong></span><b>↗</b>
+          </a>
+          <a class="cta cta-secondary" href="https://www.instagram.com/yasirsiddiqui.__/reels/" target="_blank" rel="noopener noreferrer">
+            <span class="cta-icon">▷</span><span><small>ROADS & MOMENTS</small><strong>Watch reels</strong></span><b>↗</b>
+          </a>
+          <a class="cta cta-secondary" href="https://ig.me/m/yasirsiddiqui.__" target="_blank" rel="noopener noreferrer">
+            <span class="cta-icon">↗</span><span><small>HAVE A STORY?</small><strong>Say hello</strong></span><b>↗</b>
+          </a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="circle circle-one"></div><div class="circle circle-two"></div>
-        <div class="compass">✳</div>
-        <span class="art-top">COLLECT MOMENTS</span><span class="art-bottom">NOT THINGS</span>
-        <span class="art-side">VAPI · GUJARAT · INDIA</span>
+
+      <div class="visual" aria-hidden="true">
+        <div class="orbit orbit-outer"></div>
+        <div class="orbit orbit-middle"></div>
+        <div class="orbit orbit-inner"></div>
+        <div class="orbit-label label-top">COLLECT MOMENTS</div>
+        <div class="orbit-label label-bottom">NOT THINGS</div>
+        <div class="compass-mark"><span>✳</span></div>
+        <div class="visual-coordinate">20°22' N<br>72°54' E</div>
+        <div class="visual-caption"><span>BASED IN GUJARAT</span><i></i><span>OFTEN ELSEWHERE</span></div>
       </div>
-      <div class="bottomline"><span>AN INDEPENDENT FIELD JOURNAL</span><span>OPEN A CHAPTER ↓</span><span>EST. 2026</span></div>
     </section>
 
-    <nav class="chapter-nav" aria-label="Explore">
-      <button data-panel="about"><small>01</small><span>About</span><b>↗</b></button>
-      <button data-panel="routes"><small>02</small><span>Ride log</span><b>↗</b></button>
-      <button data-panel="journal"><small>03</small><span>Field notes</span><b>↗</b></button>
-      <button data-panel="instagram"><small>04</small><span>Instagram</span><b>↗</b></button>
-      <button data-panel="contact"><small>05</small><span>Collaborate</span><b>↗</b></button>
-    </nav>
-    <div class="side-note">NOT JUST WHERE I WENT — WHAT STAYED WITH ME.</div>
+    <div class="bottom">
+      <div class="bottom-left"><span class="bottom-index">Y / 001</span><span>ROADS. PLACES. PERSPECTIVES.</span></div>
+      <div class="bottom-right"><span>MADE TO WANDER</span><span class="bottom-star">✳</span><span>© 2026</span></div>
+    </div>
   </main>
-
-  <div class="panel-backdrop" id="panelBackdrop" hidden>
-    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
-      <div class="panel-top"><span class="panel-kicker">YASIR / BEYOND THE FEED</span><button class="close-btn" id="closePanel" aria-label="Close panel">CLOSE ✕</button></div>
-      <div id="panelContent"></div>
-    </section>
-  </div>
-
-  <template id="about-template">
-    <p class="eyebrow">01 / THE PERSON</p><h2 id="panelTitle">Somewhere between<br><em>the road</em> and the story.</h2>
-    <div class="panel-copy"><p>I’m Yasir — a traveller, motorcyclist and curious observer based in Gujarat, India. I’m drawn to old cities, open roads, architecture, nature and the little details that make a place feel alive.</p><p>This is my space beyond social media: a home for journeys, notes and experiences worth keeping.</p></div>
-    <a class="panel-link" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noreferrer">@yasirsiddiqui.__ on Instagram ↗</a>
-  </template>
-
-  <template id="routes-template">
-    <p class="eyebrow">02 / THE ROAD LOG</p><h2 id="panelTitle">Routes worth<br><em>remembering.</em></h2>
-    <div class="mini-list">
-      <article><small>28 DEC 2025 · ~600 KM</small><h3>Vapi → Statue of Unity</h3><p>A long solo ride through Gujarat. A full day on the Thunderbird, changing scenery and open roads.</p></article>
-      <article><small>SOUTH GUJARAT · WEEKEND RIDES</small><h3>Daman · Silvassa · Jawhar</h3><p>Coastal stretches, green roads, hills and familiar places worth returning to.</p></article>
-      <article><small>NOVEMBER 2026 · CITY WALK</small><h3>Delhi — a day among histories</h3><p>Jama Masjid, Fatehpuri Masjid, Red Fort, Humayun’s Tomb and the streets in between.</p></article>
-    </div>
-  </template>
-
-  <template id="journal-template">
-    <p class="eyebrow">03 / FIELD NOTES</p><h2>Things the journey<br><em>teaches you.</em></h2>
-    <div class="mini-list">
-      <article><small>NOTE 001 / DELHI</small><h3>The city that got under my skin.</h3><p>I fell for a city that can feel chaotic and crowded — and somehow found beauty in its layers of history, streets and people.</p></article>
-      <article><small>NOTE 002 / TRAVEL</small><h3>Travel makes you look again.</h3><p>Seeing how other people live, and the hardships many carry, has a way of making you quieter, humbler and more grateful.</p></article>
-      <article><small>NOTE 003 / WHY I RIDE</small><h3>It’s never just about the miles.</h3><p>Some rides are about the destination. Others are about the silence, changing landscapes and being completely present.</p></article>
-    </div>
-  </template>
-
-  <template id="instagram-template">
-    <p class="eyebrow">04 / THE LIVING ARCHIVE</p><h2>Recent <em>dispatches.</em></h2>
-    <p class="panel-copy">Your Instagram posts and reels, embedded directly from your Behold feed.</p>
-    <div class="instagram-frame"><behold-widget feed-id="eDUSEl2qqlpWKDX1otaE"></behold-widget></div>
-    <a class="panel-link" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noreferrer">Visit @yasirsiddiqui.__ ↗</a>
-  </template>
-
-  <template id="contact-template">
-    <p class="eyebrow">05 / OPEN TO GOOD STORIES</p><h2>Have a place or story<br>in <em>mind?</em></h2>
-    <div class="panel-copy"><p>For travel collaborations, creative projects, photography, features or simply a conversation — feel free to reach out.</p><p><strong>Based in:</strong> Gujarat, India<br><strong>Elsewhere:</strong> Where the road leads</p></div>
-    <a class="contact-button" href="mailto:hello@yasirsiddiqui.com">Get in touch ↗</a>
-    <a class="panel-link" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noreferrer">Or send me a DM on Instagram ↗</a>
-  </template>
   <script src="script.js"></script>
 </body>
 </html>
