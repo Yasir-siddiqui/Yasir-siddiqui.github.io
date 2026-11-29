@@ -34,7 +34,9 @@ document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',
 modalClose.addEventListener('click',closePanel);
 backdrop.addEventListener('click',e=>{if(e.target===backdrop)closePanel()});
 document.addEventListener('click',e=>{if(!menuPanel.hidden&&!e.target.closest('.menu-wrap'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.querySelector('#moonLightbox')?.hidden)closeMoonLightbox();else if(!backdrop.hidden)closePanel();else closeMenu()}\n if(!document.querySelector('#moonLightbox')?.hidden && e.key==='ArrowRight')moveMoonLightbox(1);\n if(!document.querySelector('#moonLightbox')?.hidden && e.key==='ArrowLeft')moveMoonLightbox(-1);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.querySelector('#moonLightbox')?.hidden)closeMoonLightbox();else if(!backdrop.hidden)closePanel();else closeMenu()}
+ if(!document.querySelector('#moonLightbox')?.hidden && e.key==='ArrowRight')moveMoonLightbox(1);
+ if(!document.querySelector('#moonLightbox')?.hidden && e.key==='ArrowLeft')moveMoonLightbox(-1);});
 
 
 // Moon Room: phase calculation is local and updates from the visitor's current date.
