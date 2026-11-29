@@ -1,0 +1,14 @@
+{
+  "photos": [
+    {
+      "src": "moon-archive/your-first-moon-photo.jpg",
+      "title": "First entry",
+      "date": "YYYY-MM-DD",
+      "location": "City, Country",
+      "phase": "full",
+      "camera": "Camera / phone",
+      "lens": "Lens",
+      "settings": "ISO \u00b7 shutter \u00b7 aperture"
+    }
+  ]
+}
