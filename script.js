@@ -87,7 +87,7 @@ function initContactCard() {
     catch { if (feedback) feedback.textContent = 'Copy the website address from your browser.'; }
   });
 }
-function escapeMapText(value) {
+function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
@@ -107,17 +107,23 @@ function showJournalPlace(place) {
   const postMarkup = posts.length
     ? `<div class="journal-post-grid">${posts.map(post => {
         const image = post.image
-          ? `<img src="${escapeMapText(post.image)}" alt="${escapeMapText(post.caption || place.name)}" loading="lazy">`
+          ? `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.caption || place.name)}" loading="lazy">`
           : `<div class="journal-post-no-image">INSTAGRAM POST</div>`;
-        return `<a class="journal-post-card" href="${escapeMapText(post.url)}" target="_blank" rel="noopener noreferrer">${image}<span>${escapeMapText(post.caption || 'View Instagram post')} ↗</span></a>`;
+        return `<a class="journal-post-card" href="${escapeHtml(post.url)}" target="_blank" rel="noopener noreferrer">${image}<span>${escapeHtml(post.caption || 'View Instagram post')} ↗</span></a>`;
       }).join('')}</div>`
-    : `<div class="journal-post-empty"><span>MORE FROM THIS PLACE</span><p>Instagram photographs and post links for ${escapeMapText(place.name)} will appear here.</p></div>`;
-  panel.innerHTML = `<button class="journal-back" type="button" id="journalBack">← ALL PLACES</button><span class="section-kicker">JOURNAL / ${escapeMapText(place.region || 'INDIA').toUpperCase()}</span><h3>${escapeMapText(place.name)}.</h3><p class="journal-place-location">${escapeMapText(place.region || '')}</p>${postMarkup}`;
+    : `<div class="journal-post-empty"><span>MORE FROM THIS PLACE</span><p>Instagram photographs and post links for ${escapeHtml(place.name)} will appear here.</p></div>`;
+  panel.innerHTML = `<button class="journal-back" type="button" id="journalBack">← ALL PLACES</button><span class="section-kicker">JOURNAL / ${escapeHtml(place.region || 'INDIA').toUpperCase()}</span><h3>${escapeHtml(place.name)}.</h3><p class="journal-place-location">${escapeHtml(place.region || '')}</p>${postMarkup}`;
+  panel.querySelectorAll('.journal-post-card img').forEach(image => image.addEventListener('error', () => {
+    const fallback = document.createElement('div');
+    fallback.className = 'journal-post-no-image';
+    fallback.textContent = 'INSTAGRAM POST';
+    image.replaceWith(fallback);
+  }, { once: true }));
   panel.hidden = false;
   panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
   panel.querySelector('#journalBack')?.addEventListener('click',()=>{
     panel.hidden=true;
-    document.querySelector('#journalPlaceList')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+    document.querySelector('#journalPlaceList')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
   });
 }
 async function initJournal() {
@@ -130,7 +136,7 @@ async function initJournal() {
     const places=Array.isArray(data.locations)?data.locations.filter(p=>p&&typeof p.name==='string'&&typeof p.id==='string'):[];
     if(!places.length){list.innerHTML='<p class="journal-loading">No places have been added yet.</p>';return;}
     list.innerHTML=places.map((p,i)=>
-      `<button class="journal-place-row" type="button" data-journal-place="${escapeMapText(p.id)}"><span class="journal-place-number">${String(i+1).padStart(2,'0')}</span><span class="journal-place-name">${escapeMapText(p.name)}</span><span class="journal-place-region">${escapeMapText(p.region||'')}</span><span class="journal-place-arrow" aria-hidden="true">↗</span></button>`
+      `<button class="journal-place-row" type="button" data-journal-place="${escapeHtml(p.id)}"><span class="journal-place-number">${String(i+1).padStart(2,'0')}</span><span class="journal-place-name">${escapeHtml(p.name)}</span><span class="journal-place-region">${escapeHtml(p.region||'')}</span><span class="journal-place-arrow" aria-hidden="true">↗</span></button>`
     ).join('');
     list.querySelectorAll('[data-journal-place]').forEach(button=>button.addEventListener('click',()=>{
       showJournalPlace(places.find(p=>p.id===button.dataset.journalPlace));
@@ -150,7 +156,7 @@ function openPanel(name) {
   modalContent.replaceChildren(template.content.cloneNode(true));
   backdrop.hidden = false;
   document.body.style.overflow = 'hidden';
-  const activeKey = name === 'journal' ? 'travel'
+  const activeKey = name === 'journal' ? 'journal'
     : name === 'photos' ? 'photos' : name === 'moon' ? 'moon' : 'about';
   setActiveNavigation(activeKey);
   modalClose.focus();
