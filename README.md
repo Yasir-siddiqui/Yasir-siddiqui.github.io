@@ -35,3 +35,10 @@ The navigation includes:
 \n## Reliability and accessibility\n- The loading screen has a failsafe and handles cached/late page loads.\n- Dialogs support Escape and keyboard focus containment.\n- The map and Moon Room show graceful messages when external resources or images fail.\n- A skip-to-content link and visible keyboard focus styles are included.\n- The starter Moon archive is intentionally empty until your photographs are added.\n
 ## Travel map updates
 Destinations are managed in `travel-locations.json`. Map pins open a popup and an expandable location card, with an optional direct Instagram post/reel link and optional photograph. See `TRAVEL-MAP-GUIDE.md` for how to add places and links.
+
+
+## Visual identity update — Atlas Journal
+
+The site now uses a warm parchment, deep-ocean and muted-sage palette, with Cormorant Garamond for expressive headings, Manrope for readable body copy and DM Mono for small labels. The visual direction is a personal travel journal rather than a conventional portfolio. Existing navigation, Instagram feed, travel map, Moon Room, contact tools and responsive layouts are retained.
+
+The Ride Log now distinguishes motorcycle journeys from other city visits and includes the supplied 2025–January 2026 ride entries and a clearly labelled someday destination list. Distances are shown as approximate ranges where supplied. No dates, transport modes, photos or social post links have been invented.
