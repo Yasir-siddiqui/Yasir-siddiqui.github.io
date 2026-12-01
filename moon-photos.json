@@ -1,3 +1,104 @@
 {
-  "photos": []
+  "photos": [
+    {
+      "src": "moon-archive/20241204_173725.heic",
+      "title": "Moon photograph",
+      "date": "2024-12-04"
+    },
+    {
+      "src": "moon-archive/20241213_174051.heic",
+      "title": "Moon photograph",
+      "date": "2024-12-13"
+    },
+    {
+      "src": "moon-archive/20241213_175053.jpg",
+      "title": "Moon photograph",
+      "date": "2024-12-13"
+    },
+    {
+      "src": "moon-archive/20241213_180620.heic",
+      "title": "Moon photograph",
+      "date": "2024-12-13"
+    },
+    {
+      "src": "moon-archive/20241213_180630.heic",
+      "title": "Moon photograph",
+      "date": "2024-12-13"
+    },
+    {
+      "src": "moon-archive/20250105_182639.heic",
+      "title": "Moon photograph",
+      "date": "2025-01-05"
+    },
+    {
+      "src": "moon-archive/20250302_191226.heic",
+      "title": "Moon photograph",
+      "date": "2025-03-02"
+    },
+    {
+      "src": "moon-archive/20250504_185348.jpg",
+      "title": "Moon photograph",
+      "date": "2025-05-04"
+    },
+    {
+      "src": "moon-archive/20250505_183541.jpg",
+      "title": "Moon photograph",
+      "date": "2025-05-05"
+    },
+    {
+      "src": "moon-archive/20250517_062726.jpg",
+      "title": "Moon photograph",
+      "date": "2025-05-17"
+    },
+    {
+      "src": "moon-archive/20250529_194100.jpg",
+      "title": "Moon photograph",
+      "date": "2025-05-29"
+    },
+    {
+      "src": "moon-archive/20250603_184943.jpg",
+      "title": "Moon photograph",
+      "date": "2025-06-03"
+    },
+    {
+      "src": "moon-archive/20250605_190832.jpg",
+      "title": "Moon photograph",
+      "date": "2025-06-05"
+    },
+    {
+      "src": "moon-archive/20250614_060026.jpg",
+      "title": "Moon photograph",
+      "date": "2025-06-14"
+    },
+    {
+      "src": "moon-archive/20250627_194627.jpg",
+      "title": "Moon photograph",
+      "date": "2025-06-27"
+    },
+    {
+      "src": "moon-archive/20250827_190458.jpg",
+      "title": "Moon photograph",
+      "date": "2025-08-27"
+    },
+    {
+      "src": "moon-archive/20250908_194727.jpg",
+      "title": "Moon photograph",
+      "date": "2025-09-08"
+    },
+    {
+      "src": "moon-archive/20250908_195033.jpg",
+      "title": "Moon photograph",
+      "date": "2025-09-08"
+    },
+    {
+      "src": "moon-archive/20251006_182613.jpg",
+      "title": "Moon photograph",
+      "date": "2025-10-06"
+    },
+    {
+      "src": "moon-archive/20251006_182842.jpg",
+      "title": "Moon photograph",
+      "date": "2025-10-06"
+    }
+  ]
 }
