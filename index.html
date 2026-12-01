@@ -11,26 +11,64 @@
 <link rel="stylesheet" href="styles.css"><script type="module" src="https://w.behold.so/widget.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-</head><body>
+</head><body>\n<a class="skip-link" href="#mainContent">Skip to content</a>
 <div class="page-loader" id="pageLoader"><span class="loader-mark">Y<span>.</span></span><span class="loader-line"><i></i></span><small>OPENING THE JOURNAL</small></div>
-<main class="shell">
-<header class="topbar"><a class="brand" href="./" aria-label="Yasir home">Y<span>.</span></a><div class="top-center"><i></i> PERSONAL FIELD JOURNAL <span>·</span> INDIA</div>
-<div class="top-actions"><a class="follow-link" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer">FOLLOW ↗</a>
-<div class="menu-wrap"><button class="dots" id="menuButton" aria-label="Open website menu" aria-expanded="false" aria-controls="menuPanel">⋮</button>
-<nav class="menu-panel" id="menuPanel" hidden aria-label="Website sections"><div class="menu-heading">EXPLORE THE JOURNAL <span>Y / 001</span></div>
-<button data-panel="about"><small>01</small> About <b>↗</b></button><button data-panel="map"><small>02</small> Travel map <b>↗</b></button>
-<button data-panel="rides"><small>03</small> Ride log <b>↗</b></button><button data-panel="notes"><small>04</small> Field notes <b>↗</b></button>
-<button data-panel="photos"><small>05</small> Photography <b>↗</b></button><button data-panel="moon"><small>06</small> The Moon Room <b>↗</b></button><button data-panel="collab"><small>07</small> Collaborations <b>↗</b></button>
-<button data-panel="contactcard"><small>08</small> Digital contact card <b>↗</b></button>
-<a href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer"><small>09</small> Instagram profile <b>↗</b></a>
-</nav></div></div></header>
+<main class="shell" id="mainContent">
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Yasir home">Y<span>.</span></a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <button class="nav-link is-active" data-home="true" data-nav-key="home">Home</button>
+    <button class="nav-link" data-panel="map" data-nav-key="travel">Travel</button>
+    <button class="nav-link" data-panel="photos" data-nav-key="photos">Photos</button>
+    <button class="nav-link" data-panel="moon" data-nav-key="moon">Moon</button>
+    <button class="nav-link" data-panel="about" data-nav-key="about">About</button>
+  </nav>
+  <div class="top-actions">
+    <a class="follow-link" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer">FOLLOW ↗</a>
+    <button class="explore-trigger" id="exploreButton" aria-label="Open Explore navigation" aria-expanded="false" aria-controls="exploreOverlay">
+      <span class="explore-trigger-label">EXPLORE</span><span class="explore-trigger-icon" aria-hidden="true">↗</span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <button class="dock-item is-active" data-home="true" data-nav-key="home" aria-label="Home"><span class="dock-icon">⌂</span><small>Home</small></button>
+  <button class="dock-item" data-panel="map" data-nav-key="travel" aria-label="Travel"><span class="dock-icon">⌖</span><small>Travel</small></button>
+  <button class="dock-item" data-panel="photos" data-nav-key="photos" aria-label="Photos"><span class="dock-icon">▧</span><small>Photos</small></button>
+  <button class="dock-item" data-panel="moon" data-nav-key="moon" aria-label="Moon Room"><span class="dock-icon">☾</span><small>Moon</small></button>
+  <button class="dock-item dock-explore" id="mobileExploreButton" aria-label="Explore all sections" aria-expanded="false" aria-controls="exploreOverlay"><span class="dock-icon">＋</span><small>Explore</small></button>
+</nav>
+
+<div class="explore-overlay" id="exploreOverlay" hidden role="dialog" aria-modal="true" aria-label="Explore website sections">
+  <div class="explore-top">
+    <a class="explore-brand" href="./">Y<span>.</span></a>
+    <button class="explore-close" id="closeExploreButton" aria-label="Close navigation">CLOSE <span>×</span></button>
+  </div>
+  <div class="explore-content">
+    <p class="explore-eyebrow">NAVIGATION / EXPLORE</p>
+    <h2>Explore.</h2>
+    <div class="explore-list">
+      <button data-home="true" data-nav-key="home"><small>01</small><span>Home</span><b>↗</b></button>
+      <button data-panel="map" data-nav-key="travel"><small>02</small><span>Travel map</span><b>↗</b></button>
+      <button data-panel="rides" data-nav-key="travel"><small>03</small><span>Ride log</span><b>↗</b></button>
+      <button data-panel="notes" data-nav-key="travel"><small>04</small><span>Field notes</span><b>↗</b></button>
+      <button data-panel="photos" data-nav-key="photos"><small>05</small><span>Photography</span><b>↗</b></button>
+      <button data-panel="moon" data-nav-key="moon"><small>06</small><span>The Moon Room</span><b>↗</b></button>
+      <button data-panel="about" data-nav-key="about"><small>07</small><span>About</span><b>↗</b></button>
+      <button data-panel="collab" data-nav-key="about"><small>08</small><span>Collaborations</span><b>↗</b></button>
+      <button data-panel="contactcard" data-nav-key="about"><small>09</small><span>Contact card</span><b>↗</b></button>
+      <a href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer"><small>10</small><span>Instagram profile</span><b>↗</b></a>
+    </div>
+  </div>
+  <div class="explore-bottom"><span>YASIR SIDDIQUI</span><span>TRAVEL · PHOTOGRAPHY · CURIOSITY</span></div>
+</div>
 <section class="home"><div class="hero-copy"><div class="eyebrow"><span>TRAVEL</span><i></i><span>TWO WHEELS</span><i></i><span>STORIES</span></div>
-<h1>Beyond<br>the <em>Feed.</em></h1><p class="lede">Roads taken. Places remembered. Stories gathered.</p></div>
+<h1>Beyond<br>the <em>Feed.</em></h1><p class="lede">Roads taken. Places remembered. Stories gathered.</p><p class="hero-intro">I’m Yasir, based in Gujarat. I document journeys, old architecture, open roads and the places that stay with me.</p></div>
 <div class="hero-aside"><span class="aside-index">A PERSONAL JOURNAL BY</span><span class="aside-name">Yasir Siddiqui</span><span class="aside-location">VAPI, GUJARAT · INDIA</span></div></section>
 <section class="feed-section" aria-labelledby="feedTitle"><div class="feed-heading"><div><span class="section-kicker">THE LIVING ARCHIVE / 01</span><h2 id="feedTitle">From the <em>journey.</em></h2></div><a href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer">@YASIRSIDDIQUI.__ ↗</a></div>
 <div class="feed-frame"><behold-widget feed-id="eDUSEl2qqlpWKDX1otaE"></behold-widget></div>
-<div class="feed-foot"><span>INSTAGRAM — LIVE FEED</span><span>MORE TO EXPLORE <b>OPEN MENU · ⋮</b></span></div></section>
-<footer class="footer"><span>ROADS · PLACES · PERSPECTIVES</span><span>© 2026 YASIR SIDDIQUI</span><span>MADE TO WANDER ✳</span></footer></main>
+<div class="feed-foot"><span>INSTAGRAM — LIVE FEED</span><span>MORE TO EXPLORE <b>USE EXPLORE ↗</b></span></div></section>
+<footer class="footer"><span>ROADS · PLACES · PERSPECTIVES</span><span>© <span id="currentYear">2026</span> YASIR SIDDIQUI</span><span>MADE TO WANDER ✳</span></footer></main>
 
 <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <div class="modal-top"><span class="modal-brand">Y<span>.</span> / BEYOND THE FEED</span><button class="modal-close" id="modalClose">CLOSE ✕</button></div><div id="modalContent"></div></section></div>

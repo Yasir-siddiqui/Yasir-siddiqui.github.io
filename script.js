@@ -1,44 +1,176 @@
-const menuButton=document.querySelector('#menuButton');
-const menuPanel=document.querySelector('#menuPanel');
-const backdrop=document.querySelector('#modalBackdrop');
-const modalContent=document.querySelector('#modalContent');
-const modalClose=document.querySelector('#modalClose');
-let previousFocus=null,mapInstance=null;
-window.addEventListener('load',()=>{setTimeout(()=>document.querySelector('#pageLoader')?.classList.add('is-hidden'),220)});
-function closeMenu(){menuPanel.hidden=true;menuButton.setAttribute('aria-expanded','false')}
-function initContactCard(){
- const feedback=document.querySelector('#contactFeedback'),url=window.location.href;
- document.querySelector('#shareWebsite')?.addEventListener('click',async()=>{
-  if(navigator.share){try{await navigator.share({title:'YASIR — Beyond the Feed',text:'Explore my travel journal and Instagram feed.',url})}catch(e){if(e.name!=='AbortError')feedback.textContent='Sharing is unavailable on this device.'}}
-  else{try{await navigator.clipboard.writeText(url);feedback.textContent='Website link copied — ready to share.'}catch{feedback.textContent='Copy the website address from your browser.'}}
- });
- document.querySelector('#copyWebsite')?.addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(url);feedback.textContent='Website link copied to clipboard.'}
-  catch{feedback.textContent='Copy the website address from your browser.'}
- });
-}
-function initMap(){
- const el=document.querySelector('#travelMap');if(!el||!window.L||mapInstance)return;
- mapInstance=L.map(el,{scrollWheelZoom:false}).setView([22.7,72.5],6);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(mapInstance);
- [['Vapi',20.371,72.904],['Daman',20.397,72.833],['Silvassa',20.276,73.008],['Jawhar',19.912,73.227],['Saputara',20.575,73.748],['Statue of Unity',21.838,73.719],['Delhi',28.614,77.209]].forEach(([n,lat,lng])=>L.marker([lat,lng]).addTo(mapInstance).bindPopup(n));
-}
-function openPanel(name){
- const t=document.querySelector(`#${name}-template`);if(!t)return;
- previousFocus=document.activeElement;closeMenu();modalContent.replaceChildren(t.content.cloneNode(true));backdrop.hidden=false;document.body.style.overflow='hidden';modalClose.focus();
- if(name==='map')setTimeout(initMap,80);if(name==='contactcard')initContactCard();if(name==='moon')initMoonRoom();
-}
-function closePanel(){backdrop.hidden=true;document.body.style.overflow='';modalContent.replaceChildren();if(mapInstance){mapInstance.remove();mapInstance=null}previousFocus?.focus()}
-menuButton.addEventListener('click',()=>{const opening=menuPanel.hidden;menuPanel.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening))});
-document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel)));
-modalClose.addEventListener('click',closePanel);
-backdrop.addEventListener('click',e=>{if(e.target===backdrop)closePanel()});
-document.addEventListener('click',e=>{if(!menuPanel.hidden&&!e.target.closest('.menu-wrap'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.querySelector('#moonLightbox')?.hidden)closeMoonLightbox();else if(!backdrop.hidden)closePanel();else closeMenu()}
- if(!document.querySelector('#moonLightbox')?.hidden && e.key==='ArrowRight')moveMoonLightbox(1);
- if(!document.querySelector('#moonLightbox')?.hidden && e.key==='ArrowLeft')moveMoonLightbox(-1);});
+const exploreButton = document.querySelector('#exploreButton');
+const mobileExploreButton = document.querySelector('#mobileExploreButton');
+const exploreOverlay = document.querySelector('#exploreOverlay');
+const closeExploreButton = document.querySelector('#closeExploreButton');
+const backdrop = document.querySelector('#modalBackdrop');
+const modalContent = document.querySelector('#modalContent');
+const modalClose = document.querySelector('#modalClose');
+let previousFocus = null;
+let explorePreviousFocus = null;
+let lightboxPreviousFocus = null;
+let mapInstance = null;
 
+function hidePageLoader() {
+  document.querySelector('#pageLoader')?.classList.add('is-hidden');
+}
+const yearNode = document.querySelector('#currentYear');
+if (yearNode) yearNode.textContent = String(new Date().getFullYear());
+// Handle both normal loading and scripts executed after the load event.
+if (document.readyState === 'complete') hidePageLoader();
+else window.addEventListener('load', hidePageLoader, { once: true });
+window.setTimeout(hidePageLoader, 3500);
 
+function focusableElements(container) {
+  return [...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter(el => !el.hidden && el.getAttribute('aria-hidden') !== 'true');
+}
+function trapFocus(event, container) {
+  if (event.key !== 'Tab') return;
+  const items = focusableElements(container);
+  if (!items.length) { event.preventDefault(); return; }
+  const first = items[0], last = items[items.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+    event.preventDefault(); last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) {
+    event.preventDefault(); first.focus();
+  }
+}
+function closeExplore(restoreFocus = true) {
+  if (exploreOverlay.hidden) return;
+  exploreOverlay.hidden = true;
+  document.body.style.overflow = '';
+  exploreButton?.setAttribute('aria-expanded', 'false');
+  mobileExploreButton?.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) explorePreviousFocus?.focus();
+}
+function openExplore() {
+  explorePreviousFocus = document.activeElement;
+  exploreOverlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+  exploreButton?.setAttribute('aria-expanded', 'true');
+  mobileExploreButton?.setAttribute('aria-expanded', 'true');
+  closeExploreButton?.focus();
+}
+function setActiveNavigation(key = 'home') {
+  document.querySelectorAll('[data-nav-key]').forEach(el => {
+    const active = el.dataset.navKey === key;
+    el.classList.toggle('is-active', active);
+    if (el.matches('button')) {
+      if (active) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
+    }
+  });
+}
+function goHome() {
+  closeExplore(false);
+  closePanel(false);
+  setActiveNavigation('home');
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const homeTarget = window.matchMedia('(max-width: 760px)').matches
+    ? document.querySelector('.mobile-dock [data-home]')
+    : document.querySelector('.desktop-nav [data-home]');
+  homeTarget?.focus();
+}
+function initContactCard() {
+  const feedback = document.querySelector('#contactFeedback');
+  const url = window.location.href;
+  document.querySelector('#shareWebsite')?.addEventListener('click', async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: 'YASIR — Personal Journal', text: 'Explore my travel journal and photographs.', url }); }
+      catch (e) { if (e.name !== 'AbortError' && feedback) feedback.textContent = 'Sharing is unavailable on this device.'; }
+    } else {
+      try { await navigator.clipboard.writeText(url); if (feedback) feedback.textContent = 'Website link copied — ready to share.'; }
+      catch { if (feedback) feedback.textContent = 'Copy the website address from your browser.'; }
+    }
+  });
+  document.querySelector('#copyWebsite')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(url); if (feedback) feedback.textContent = 'Website link copied to clipboard.'; }
+    catch { if (feedback) feedback.textContent = 'Copy the website address from your browser.'; }
+  });
+}
+function initMap() {
+  const el = document.querySelector('#travelMap');
+  if (!el) return;
+  if (!window.L) {
+    el.innerHTML = '<p class="map-fallback" role="status">The map could not load. Please check your internet connection and try again.</p>';
+    return;
+  }
+  if (mapInstance) { mapInstance.invalidateSize(); return; }
+  try {
+    mapInstance = L.map(el, { scrollWheelZoom: false }).setView([22.7, 72.5], 6);
+    const tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(mapInstance);
+    tiles.on('tileerror', () => {
+      if (!el.querySelector('.map-load-note')) {
+        const note = document.createElement('p');
+        note.className = 'map-load-note';
+        note.setAttribute('role', 'status');
+        note.textContent = 'Some map tiles could not load. Check your connection.';
+        el.append(note);
+      }
+    });
+    [['Vapi',20.371,72.904],['Daman',20.397,72.833],['Silvassa',20.276,73.008],['Jawhar',19.912,73.227],['Saputara',20.575,73.748],['Statue of Unity',21.838,73.719],['Delhi',28.614,77.209]]
+      .forEach(([name, lat, lng]) => L.marker([lat, lng]).addTo(mapInstance).bindPopup(name));
+  } catch {
+    mapInstance = null;
+    el.innerHTML = '<p class="map-fallback" role="status">The map is temporarily unavailable. Please try again later.</p>';
+  }
+}
+function openPanel(name) {
+  const template = document.querySelector(`#${name}-template`);
+  if (!template) return;
+  const cameFromExplore = exploreOverlay && !exploreOverlay.hidden;
+  previousFocus = cameFromExplore
+    ? (window.matchMedia('(max-width: 760px)').matches ? mobileExploreButton : exploreButton)
+    : document.activeElement;
+  closeExplore(false);
+  modalContent.replaceChildren(template.content.cloneNode(true));
+  backdrop.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const activeKey = name === 'map' || name === 'rides' || name === 'notes' ? 'travel'
+    : name === 'photos' ? 'photos' : name === 'moon' ? 'moon' : 'about';
+  setActiveNavigation(activeKey);
+  modalClose.focus();
+  if (name === 'map') window.setTimeout(initMap, 100);
+  if (name === 'contactcard') initContactCard();
+  if (name === 'moon') initMoonRoom();
+}
+function closePanel(restoreFocus = true) {
+  if (backdrop.hidden) return;
+  backdrop.hidden = true;
+  document.body.style.overflow = '';
+  modalContent.replaceChildren();
+  if (mapInstance) { mapInstance.remove(); mapInstance = null; }
+  if (restoreFocus) previousFocus?.focus();
+}
+exploreButton?.addEventListener('click', openExplore);
+mobileExploreButton?.addEventListener('click', openExplore);
+closeExploreButton?.addEventListener('click', () => closeExplore());
+document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', goHome));
+document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => openPanel(button.dataset.panel)));
+modalClose?.addEventListener('click', () => closePanel());
+backdrop?.addEventListener('click', event => { if (event.target === backdrop) closePanel(); });
+
+document.addEventListener('keydown', event => {
+  const lightbox = document.querySelector('#moonLightbox');
+  if (lightbox && !lightbox.hidden) {
+    if (event.key === 'Escape') { closeMoonLightbox(); return; }
+    if (event.key === 'ArrowRight') { event.preventDefault(); moveMoonLightbox(1); return; }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); moveMoonLightbox(-1); return; }
+    trapFocus(event, lightbox);
+    return;
+  }
+  if (!backdrop.hidden) {
+    if (event.key === 'Escape') { closePanel(); return; }
+    trapFocus(event, backdrop);
+    return;
+  }
+  if (!exploreOverlay.hidden) {
+    if (event.key === 'Escape') { closeExplore(); return; }
+    trapFocus(event, exploreOverlay);
+  }
+});
 // Moon Room: phase calculation is local and updates from the visitor's current date.
 const SYNODIC_MONTH = 29.530588853;
 const KNOWN_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
@@ -89,7 +221,8 @@ function renderMoonGallery() {
    const haystack = `${item.title||''} ${item.date||''} ${item.location||''} ${item.phase||''}`.toLowerCase();
    return haystack.includes(search) && (filter === 'all' || (item.phase||'').toLowerCase().includes(filter));
  });
- document.querySelector('#moonPhotoCount').textContent = `${moonItems.length} PHOTOGRAPH${moonItems.length===1?'':'S'}`;
+ const count = document.querySelector('#moonPhotoCount');
+ if (count) count.textContent = `${moonItems.length} PHOTOGRAPH${moonItems.length===1?'':'S'}`;
  if (!moonVisible.length) {
    gallery.innerHTML = `<div class="moon-empty">${moonItems.length ? 'No photographs match this filter.' : 'Your lunar archive is ready for your photographs. Add image files to <code>moon-archive/</code> and list them in <code>moon-photos.json</code>.'}</div>`;
    return;
@@ -99,7 +232,19 @@ function renderMoonGallery() {
      <img src="${escapeMoonAttr(item.src)}" alt="${escapeMoonAttr(item.title||'Moon photograph')}" loading="lazy">
      <span>${escapeMoonText(item.date||'MOON ARCHIVE')}${item.location?' · '+escapeMoonText(item.location):''}</span>
    </button>`).join('');
- gallery.querySelectorAll('[data-moon-index]').forEach(button => button.addEventListener('click',()=>openMoonLightbox(Number(button.dataset.moonIndex))));
+ gallery.querySelectorAll('[data-moon-index]').forEach(button => {
+   const image = button.querySelector('img');
+   image?.addEventListener('error', () => {
+     button.classList.add('moon-card--missing');
+     image.remove();
+     const notice = document.createElement('span');
+     notice.className = 'moon-missing-label';
+     notice.textContent = 'Photograph unavailable';
+     button.append(notice);
+     button.disabled = true;
+   }, { once: true });
+   button.addEventListener('click', () => openMoonLightbox(Number(button.dataset.moonIndex)));
+ });
 }
 function escapeMoonText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function escapeMoonAttr(value){return escapeMoonText(value);}
@@ -108,7 +253,11 @@ async function loadMoonGallery() {
    const response = await fetch('moon-photos.json',{cache:'no-store'});
    if (!response.ok) throw new Error('No moon photo manifest');
    const data = await response.json();
-   moonItems = Array.isArray(data.photos) ? data.photos.filter(p=>p && typeof p.src==='string') : [];
+   moonItems = Array.isArray(data.photos) ? data.photos.filter(p => {
+     if (!p || typeof p.src !== 'string' || !p.src.trim()) return false;
+     const src = p.src.trim();
+     return !/^(javascript|data|vbscript):/i.test(src);
+   }) : [];
  } catch { moonItems = []; }
  renderMoonGallery();
 }
@@ -117,13 +266,26 @@ function openMoonLightbox(index) {
  const item = moonVisible[index];
  if (!item) return;
  const box = document.querySelector('#moonLightbox');
- document.querySelector('#moonLightboxImage').src = item.src;
- document.querySelector('#moonLightboxImage').alt = item.title || 'Moon photograph';
+ const image = document.querySelector('#moonLightboxImage');
+ const caption = document.querySelector('#moonLightboxCaption');
+ lightboxPreviousFocus = document.activeElement;
+ image.onerror = () => {
+   image.removeAttribute('src');
+   caption.textContent = 'This photograph could not be loaded.';
+ };
+ image.src = item.src;
+ image.alt = item.title || 'Moon photograph';
  const details = [item.title,item.date,item.location,item.camera,item.lens,item.settings].filter(Boolean);
- document.querySelector('#moonLightboxCaption').textContent = details.join(' · ');
+ caption.textContent = details.join(' · ');
  box.hidden = false;
+ document.querySelector('#moonLightboxClose')?.focus();
 }
-function closeMoonLightbox(){document.querySelector('#moonLightbox').hidden=true}
+function closeMoonLightbox(){
+ const box = document.querySelector('#moonLightbox');
+ if (!box || box.hidden) return;
+ box.hidden = true;
+ lightboxPreviousFocus?.focus();
+}
 function moveMoonLightbox(direction){if(!moonVisible.length)return;moonLightboxIndex=(moonLightboxIndex+direction+moonVisible.length)%moonVisible.length;openMoonLightbox(moonLightboxIndex)}
 function initMoonRoom(){
  updateMoonDisplay();

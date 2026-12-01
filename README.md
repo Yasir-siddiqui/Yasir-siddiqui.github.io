@@ -1,6 +1,6 @@
 # YASIR — Beyond the Feed
 
-Instagram-first, one-page personal website with a three-dot menu for About, interactive Travel Map, Ride Log, Field Notes, Photography, Collaborations and Digital Contact Card.
+Instagram-first, one-page personal website with desktop navigation, a mobile dock and a full-screen Explore menu. Sections include the Travel Map, Ride Log, Field Notes, Photography, Moon Room, About, Collaborations and Digital Contact Card.
 
 ## Upload these files to your GitHub repository root
 - `index.html`
@@ -21,6 +21,15 @@ Then go to **Settings → Pages → Deploy from a branch → main → /(root)**.
 The ride entries and destinations are editable starter content.
 
 ## The Moon Room
-The three-dot menu now includes **The Moon Room**: an approximate live lunar phase and illumination display, next-full-moon date, searchable/filterable photo gallery, fullscreen viewer and photography metadata.
+The **Moon Room** includes: an approximate live lunar phase and illumination display, next-full-moon date, searchable/filterable photo gallery, fullscreen viewer and photography metadata.
 
 To add your 100+ photographs, follow `MOON-ROOM-GUIDE.md`. Put image files in `moon-archive/` and add their details to `moon-photos.json`. The package contains a sample manifest entry; replace it with your real image filenames. Moonrise/moonset times are not included in this edition.
+
+
+## Navigation update
+The navigation includes:
+- Desktop: horizontal Home / Travel / Photos / Moon / About navigation and an Explore button.
+- Mobile: floating bottom dock with Home / Travel / Photos / Moon / Explore.
+- Explore opens a full-screen numbered navigation with all existing sections.
+- Active section indicators update when a section opens.
+\n## Reliability and accessibility\n- The loading screen has a failsafe and handles cached/late page loads.\n- Dialogs support Escape and keyboard focus containment.\n- The map and Moon Room show graceful messages when external resources or images fail.\n- A skip-to-content link and visible keyboard focus styles are included.\n- The starter Moon archive is intentionally empty until your photographs are added.\n

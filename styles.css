@@ -65,3 +65,70 @@ h1{font:500 clamp(58px,7.4vw,96px)/.84 "Playfair Display",serif;letter-spacing:-
 .moon-lightbox button{position:absolute;border:1px solid #ffffff35;background:#ffffff10;color:white;width:38px;height:38px;border-radius:50%;font-size:23px;cursor:pointer}
 .moon-lightbox-close{top:18px;right:20px}.moon-lightbox-prev{left:18px;top:50%;transform:translateY(-50%)}.moon-lightbox-next{right:18px;top:50%;transform:translateY(-50%)}
 @media(max-width:560px){.moon-live{grid-template-columns:1fr;padding:18px}.moon-orbit{width:150px}.moon-data{gap:14px}.moon-data strong{font-size:15px}.moon-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.moon-toolbar{flex-direction:column}.moon-toolbar select{width:100%}.moon-section-heading h3{font-size:22px}.moon-count{font-size:6px}.moon-lightbox{padding:55px 18px}.moon-lightbox-prev{left:7px}.moon-lightbox-next{right:7px}}
+
+
+/* Navigation refresh: desktop horizontal links + mobile floating dock */
+.topbar{height:76px;gap:24px;position:sticky;top:0;background:var(--bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:0 2px}
+.desktop-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,42px);height:100%;margin-left:auto;margin-right:auto}
+.nav-link{height:100%;position:relative;border:0;background:none;color:var(--muted);font:500 10px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:0 2px;transition:color .2s}
+.nav-link:hover,.nav-link.is-active{color:var(--fg)}
+.nav-link.is-active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--fg);opacity:.75}
+.top-actions{gap:18px}
+.explore-trigger{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 13px;font:500 9px "DM Mono",monospace;letter-spacing:.1em;cursor:pointer;transition:background .2s,border-color .2s}
+.explore-trigger:hover{background:var(--panel);border-color:var(--muted)}
+.explore-trigger-icon{font-size:15px;line-height:10px}
+.mobile-dock{display:none}
+.explore-overlay{position:fixed;inset:0;z-index:500;background:#10110ff7;color:#f0eee7;overflow-y:auto;padding:clamp(22px,5vw,58px) clamp(22px,7vw,90px);display:flex;flex-direction:column;min-height:100dvh}
+.explore-overlay[hidden]{display:none}
+.explore-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff25;padding-bottom:18px}
+.explore-brand{font:600 32px "Playfair Display",serif;letter-spacing:-.09em;color:#f0eee7}
+.explore-brand span{color:#a8a394}
+.explore-close{border:1px solid #ffffff35;background:transparent;color:#f0eee7;padding:10px 13px;font:9px "DM Mono",monospace;letter-spacing:.1em;cursor:pointer}
+.explore-close span{font-size:16px;margin-left:8px;vertical-align:-1px}
+.explore-content{width:min(100%,850px);margin:auto}
+.explore-eyebrow{font:9px "DM Mono",monospace;letter-spacing:.15em;color:#a8a394;margin:0 0 12px}
+.explore-content h2{font:400 clamp(42px,8vw,82px)/1 "Playfair Display",serif;letter-spacing:-.045em;margin:0 0 30px}
+.explore-list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(22px,6vw,80px)}
+.explore-list button,.explore-list a{display:grid;grid-template-columns:34px 1fr 18px;align-items:center;gap:12px;padding:14px 0;border:0;border-top:1px solid #ffffff25;background:none;color:#e9e6de;text-align:left;text-decoration:none;cursor:pointer}
+.explore-list button:hover,.explore-list a:hover{color:#fff}
+.explore-list small{font:9px "DM Mono",monospace;color:#929083}
+.explore-list span{font:400 clamp(16px,2.3vw,23px) "Playfair Display",serif}
+.explore-list b{font:400 13px "DM Mono",monospace;color:#99978e;text-align:right}
+.explore-bottom{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #ffffff25;padding-top:16px;margin-top:34px;font:8px "DM Mono",monospace;letter-spacing:.1em;color:#969489}
+@media(max-width:760px){
+ .topbar{height:64px;padding-bottom:0;gap:12px}
+ .top-center{display:none}
+ .desktop-nav{display:none}
+ .top-actions{margin-left:auto;gap:12px}
+ .follow-link{display:none}
+ .explore-trigger{padding:9px 11px}
+ .mobile-dock{position:fixed;z-index:90;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 26px));display:flex;align-items:stretch;justify-content:space-around;gap:2px;padding:7px 6px;background:#171916f2;border:1px solid #ffffff22;border-radius:18px;box-shadow:0 12px 38px #0005;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ .dock-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;border:0;background:transparent;color:#a5a49c;cursor:pointer;position:relative}
+ .dock-icon{font:20px/1.1 "DM Sans",sans-serif}
+ .dock-item small{font:7px "DM Mono",monospace;letter-spacing:.02em}
+ .dock-item.is-active{color:#f4f0e8}
+ .dock-item.is-active:before{content:"";position:absolute;top:-7px;width:16px;height:2px;border-radius:2px;background:#e9e3d6}
+ .dock-explore .dock-icon{font-size:19px}
+ .explore-overlay{padding:20px 22px calc(26px + env(safe-area-inset-bottom))}
+ .explore-content{margin:42px 0}
+ .explore-content h2{margin-bottom:22px}
+ .explore-list{grid-template-columns:1fr}
+ .explore-list button,.explore-list a{padding:12px 0}
+ .explore-bottom{flex-direction:column;gap:7px;margin-top:auto}
+ body{padding-bottom:86px}
+}
+@media(min-width:761px){
+ .topbar{padding-left:0;padding-right:0}
+}
+
+
+/* Quality and accessibility refinements */
+.skip-link{position:fixed;top:10px;left:10px;z-index:1000;transform:translateY(-160%);padding:11px 14px;background:#f2efe7;color:#22231f;font:10px "DM Mono",monospace}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hero-intro{max-width:470px;margin:12px 0 0;color:#c3beb2;font-size:12px;line-height:1.75}
+.map-fallback{padding:24px;color:#5e5b53;font-size:12px;line-height:1.7}
+.map-load-note{position:absolute;z-index:500;left:8px;bottom:8px;margin:0;padding:7px 9px;background:#fff;color:#34332e;font-size:10px;box-shadow:0 1px 6px #0003}
+.moon-card--missing{display:grid;place-items:center}
+.moon-missing-label{position:static!important;padding:12px;color:#f1eee6;font-size:9px!important;text-align:center}
+@media(max-width:650px){.hero-intro{font-size:11px;max-width:100%;line-height:1.7}}
