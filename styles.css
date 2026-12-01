@@ -297,3 +297,17 @@ body{background:var(--bg)}
  .footer{padding:9px 0;gap:12px}
  .destination-list{grid-template-columns:1fr}
 }
+
+/* Homepage headline refinement */
+.home h1{
+  font:600 clamp(42px,5.2vw,64px)/1.02 "Cormorant Garamond",serif;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  margin:0 0 12px;
+  white-space:normal;
+}
+.home h1 em{font-style:normal;color:inherit}
+.footer{justify-content:flex-end;min-height:46px}
+@media(max-width:760px){
+  .home h1{font-size:clamp(39px,10vw,52px);line-height:1.05}
+}

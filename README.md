@@ -42,3 +42,13 @@ Destinations are managed in `travel-locations.json`. Map pins open a popup and a
 The site now uses a warm parchment, deep-ocean and muted-sage palette, with Cormorant Garamond for expressive headings, Manrope for readable body copy and DM Mono for small labels. The visual direction is a personal travel journal rather than a conventional portfolio. Existing navigation, Instagram feed, travel map, Moon Room, contact tools and responsive layouts are retained.
 
 The Ride Log now distinguishes motorcycle journeys from other city visits and includes the supplied 2025–January 2026 ride entries and a clearly labelled someday destination list. Distances are shown as approximate ranges where supplied. No dates, transport modes, photos or social post links have been invented.
+
+
+### Follow-up typography and copy refinement
+The homepage greeting is now a single-line, smaller heading. The Instagram footer prompt is simplified to “Explore”, and the footer taglines “Journeys · Places · Little Observations” and “An Open-Ended Journal” have been removed.
+
+
+### Approved final microcopy
+- Footer tagline: “A little bit of everything.”
+- Instagram section label: “Recently, on Instagram.”
+- Explore prompt: “Have a look ↗”.
