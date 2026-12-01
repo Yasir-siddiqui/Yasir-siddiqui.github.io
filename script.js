@@ -88,7 +88,32 @@ function initContactCard() {
     catch { if (feedback) feedback.textContent = 'Copy the website address from your browser.'; }
   });
 }
-function initMap() {
+function escapeMapText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+function validInstagramPostUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' &&
+      (url.hostname === 'instagram.com' || url.hostname === 'www.instagram.com') &&
+      /^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?/.test(url.pathname);
+  } catch { return false; }
+}
+function showLocationDetails(place) {
+  const panel = document.querySelector('#locationDetails');
+  if (!panel || !place) return;
+  const postLink = validInstagramPostUrl(place.instagramUrl)
+    ? `<a class="location-instagram-link" href="${escapeMapText(place.instagramUrl)}" target="_blank" rel="noopener noreferrer">VIEW INSTAGRAM POST ↗</a>`
+    : '<span class="location-post-pending">INSTAGRAM POST LINK CAN BE ADDED LATER</span>';
+  const photo = place.image
+    ? `<img class="location-photo" src="${escapeMapText(place.image)}" alt="${escapeMapText(place.name)}" loading="lazy">`
+    : '';
+  panel.innerHTML = `${photo}<div class="location-detail-copy"><span class="section-kicker">LOCATION / ${escapeMapText(place.visited || 'TRAVEL NOTES')}</span><h3>${escapeMapText(place.name)}</h3><p class="location-region">${escapeMapText(place.region || '')}</p><p>${escapeMapText(place.description || 'A place from the journey.')}</p><div class="location-detail-footer">${postLink}</div></div>`;
+  panel.hidden = false;
+}
+async function initMap() {
   const el = document.querySelector('#travelMap');
   if (!el) return;
   if (!window.L) {
@@ -97,6 +122,14 @@ function initMap() {
   }
   if (mapInstance) { mapInstance.invalidateSize(); return; }
   try {
+    const response = await fetch('./travel-locations.json');
+    if (!response.ok) throw new Error('Could not load travel locations');
+    const data = await response.json();
+    const places = Array.isArray(data.locations) ? data.locations.filter(place =>
+      place && typeof place.name === 'string' &&
+      Number.isFinite(Number(place.lat)) && Number.isFinite(Number(place.lng)) &&
+      Math.abs(Number(place.lat)) <= 90 && Math.abs(Number(place.lng)) <= 180
+    ) : [];
     mapInstance = L.map(el, { scrollWheelZoom: false }).setView([22.7, 72.5], 6);
     const tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
@@ -110,11 +143,29 @@ function initMap() {
         el.append(note);
       }
     });
-    [['Vapi',20.371,72.904],['Daman',20.397,72.833],['Silvassa',20.276,73.008],['Jawhar',19.912,73.227],['Saputara',20.575,73.748],['Statue of Unity',21.838,73.719],['Delhi',28.614,77.209]]
-      .forEach(([name, lat, lng]) => L.marker([lat, lng]).addTo(mapInstance).bindPopup(name));
+    const bounds = [];
+    places.forEach(place => {
+      const lat = Number(place.lat), lng = Number(place.lng);
+      bounds.push([lat, lng]);
+      const marker = L.marker([lat, lng]).addTo(mapInstance);
+      const popup = `<div class="map-popup"><strong>${escapeMapText(place.name)}</strong><span>${escapeMapText(place.region || '')}</span><button type="button" class="map-popup-button" data-location-id="${escapeMapText(place.id || '')}">EXPLORE THIS PLACE ↗</button></div>`;
+      marker.bindPopup(popup);
+      marker.on('popupopen', event => {
+        const button = event.popup.getElement()?.querySelector('button[data-location-id]');
+        if (button) button.onclick = () => showLocationDetails(place);
+      });
+    });
+    if (bounds.length > 1) mapInstance.fitBounds(bounds, { padding: [24, 24], maxZoom: 7 });
+    else if (bounds.length === 1) mapInstance.setView(bounds[0], 10);
+    if (!places.length) {
+      const note = document.createElement('p');
+      note.className = 'map-fallback';
+      note.textContent = 'No places have been added yet. Add your first destination to travel-locations.json.';
+      el.append(note);
+    }
   } catch {
     mapInstance = null;
-    el.innerHTML = '<p class="map-fallback" role="status">The map is temporarily unavailable. Please try again later.</p>';
+    el.innerHTML = '<p class="map-fallback" role="status">The travel map could not load its locations. Check your connection and try again.</p>';
   }
 }
 function openPanel(name) {

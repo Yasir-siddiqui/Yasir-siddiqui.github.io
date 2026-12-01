@@ -1,0 +1,74 @@
+{
+  "locations": [
+    {
+      "id": "vapi",
+      "name": "Vapi",
+      "region": "Gujarat, India",
+      "lat": 20.371,
+      "lng": 72.904,
+      "description": "A familiar starting point for many of the journeys around South Gujarat.",
+      "visited": "Home base"
+    },
+    {
+      "id": "daman",
+      "name": "Daman",
+      "region": "Dadra and Nagar Haveli and Daman and Diu, India",
+      "lat": 20.397,
+      "lng": 72.833,
+      "description": "Coastal roads, sea air and little detours along the shoreline."
+    },
+    {
+      "id": "silvassa",
+      "name": "Silvassa",
+      "region": "Dadra and Nagar Haveli and Daman and Diu, India",
+      "lat": 20.276,
+      "lng": 73.008,
+      "description": "A nearby escape with green stretches and quieter roads."
+    },
+    {
+      "id": "jawhar",
+      "name": "Jawhar",
+      "region": "Maharashtra, India",
+      "lat": 19.912,
+      "lng": 73.227,
+      "description": "Hill roads, changing landscapes and a different pace from the coast."
+    },
+    {
+      "id": "saputara",
+      "name": "Saputara",
+      "region": "Gujarat, India",
+      "lat": 20.575,
+      "lng": 73.748,
+      "description": "A hill-station ride through the winding roads of the Dang region."
+    },
+    {
+      "id": "statue-of-unity",
+      "name": "Statue of Unity",
+      "region": "Kevadia, Gujarat, India",
+      "lat": 21.838,
+      "lng": 73.719,
+      "description": "A long solo ride from Vapi, remembered for the road as much as the destination.",
+      "visited": "28 December 2025"
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "region": "India",
+      "lat": 28.614,
+      "lng": 77.209,
+      "description": "A day spent among historic streets, grand monuments and old-city corners.",
+      "visited": "November 2026",
+      "instagramUrl": ""
+    },
+    {
+      "id": "qutub-minar",
+      "name": "Qutub Minar",
+      "region": "Mehrauli, Delhi, India",
+      "lat": 28.5245,
+      "lng": 77.1855,
+      "description": "A closer look at one of Delhi's remarkable historic landmarks. A photo dump from this visit can be linked here.",
+      "visited": "November 2026",
+      "instagramUrl": ""
+    }
+  ]
+}

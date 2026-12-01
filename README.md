@@ -33,3 +33,5 @@ The navigation includes:
 - Explore opens a full-screen numbered navigation with all existing sections.
 - Active section indicators update when a section opens.
 \n## Reliability and accessibility\n- The loading screen has a failsafe and handles cached/late page loads.\n- Dialogs support Escape and keyboard focus containment.\n- The map and Moon Room show graceful messages when external resources or images fail.\n- A skip-to-content link and visible keyboard focus styles are included.\n- The starter Moon archive is intentionally empty until your photographs are added.\n
+## Travel map updates
+Destinations are managed in `travel-locations.json`. Map pins open a popup and an expandable location card, with an optional direct Instagram post/reel link and optional photograph. See `TRAVEL-MAP-GUIDE.md` for how to add places and links.
