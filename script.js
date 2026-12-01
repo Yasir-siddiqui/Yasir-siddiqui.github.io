@@ -8,7 +8,6 @@ const modalClose = document.querySelector('#modalClose');
 let previousFocus = null;
 let explorePreviousFocus = null;
 let lightboxPreviousFocus = null;
-let mapInstance = null;
 
 function hidePageLoader() {
   document.querySelector('#pageLoader')?.classList.add('is-hidden');
@@ -101,71 +100,43 @@ function validInstagramPostUrl(value) {
       /^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?/.test(url.pathname);
   } catch { return false; }
 }
-function showLocationDetails(place) {
-  const panel = document.querySelector('#locationDetails');
+function showJournalPlace(place) {
+  const panel = document.querySelector('#journalPlaceDetail');
   if (!panel || !place) return;
-  const postLink = validInstagramPostUrl(place.instagramUrl)
-    ? `<a class="location-instagram-link" href="${escapeMapText(place.instagramUrl)}" target="_blank" rel="noopener noreferrer">VIEW INSTAGRAM POST ↗</a>`
-    : '<span class="location-post-pending">INSTAGRAM POST LINK CAN BE ADDED LATER</span>';
-  const photo = place.image
-    ? `<img class="location-photo" src="${escapeMapText(place.image)}" alt="${escapeMapText(place.name)}" loading="lazy">`
-    : '';
-  panel.innerHTML = `${photo}<div class="location-detail-copy"><span class="section-kicker">LOCATION / ${escapeMapText(place.visited || 'TRAVEL NOTES')}</span><h3>${escapeMapText(place.name)}</h3><p class="location-region">${escapeMapText(place.region || '')}</p><p>${escapeMapText(place.description || 'A place from the journey.')}</p><div class="location-detail-footer">${postLink}</div></div>`;
+  const posts = Array.isArray(place.posts) ? place.posts.filter(post => post && validInstagramPostUrl(post.url)) : [];
+  const postMarkup = posts.length
+    ? `<div class="journal-post-grid">${posts.map(post => {
+        const image = post.image
+          ? `<img src="${escapeMapText(post.image)}" alt="${escapeMapText(post.caption || place.name)}" loading="lazy">`
+          : `<div class="journal-post-no-image">INSTAGRAM POST</div>`;
+        return `<a class="journal-post-card" href="${escapeMapText(post.url)}" target="_blank" rel="noopener noreferrer">${image}<span>${escapeMapText(post.caption || 'View Instagram post')} ↗</span></a>`;
+      }).join('')}</div>`
+    : `<div class="journal-post-empty"><span>MORE FROM THIS PLACE</span><p>Instagram photographs and post links for ${escapeMapText(place.name)} will appear here.</p></div>`;
+  panel.innerHTML = `<button class="journal-back" type="button" id="journalBack">← ALL PLACES</button><span class="section-kicker">JOURNAL / ${escapeMapText(place.region || 'INDIA').toUpperCase()}</span><h3>${escapeMapText(place.name)}.</h3><p class="journal-place-location">${escapeMapText(place.region || '')}</p>${postMarkup}`;
   panel.hidden = false;
+  panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+  panel.querySelector('#journalBack')?.addEventListener('click',()=>{
+    panel.hidden=true;
+    document.querySelector('#journalPlaceList')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
 }
-async function initMap() {
-  const el = document.querySelector('#travelMap');
-  if (!el) return;
-  if (!window.L) {
-    el.innerHTML = '<p class="map-fallback" role="status">The map could not load. Please check your internet connection and try again.</p>';
-    return;
-  }
-  if (mapInstance) { mapInstance.invalidateSize(); return; }
+async function initJournal() {
+  const list=document.querySelector('#journalPlaceList');
+  if(!list)return;
   try {
-    const response = await fetch('./travel-locations.json');
-    if (!response.ok) throw new Error('Could not load travel locations');
-    const data = await response.json();
-    const places = Array.isArray(data.locations) ? data.locations.filter(place =>
-      place && typeof place.name === 'string' &&
-      Number.isFinite(Number(place.lat)) && Number.isFinite(Number(place.lng)) &&
-      Math.abs(Number(place.lat)) <= 90 && Math.abs(Number(place.lng)) <= 180
-    ) : [];
-    mapInstance = L.map(el, { scrollWheelZoom: false }).setView([22.7, 72.5], 6);
-    const tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(mapInstance);
-    tiles.on('tileerror', () => {
-      if (!el.querySelector('.map-load-note')) {
-        const note = document.createElement('p');
-        note.className = 'map-load-note';
-        note.setAttribute('role', 'status');
-        note.textContent = 'Some map tiles could not load. Check your connection.';
-        el.append(note);
-      }
-    });
-    const bounds = [];
-    places.forEach(place => {
-      const lat = Number(place.lat), lng = Number(place.lng);
-      bounds.push([lat, lng]);
-      const marker = L.marker([lat, lng]).addTo(mapInstance);
-      const popup = `<div class="map-popup"><strong>${escapeMapText(place.name)}</strong><span>${escapeMapText(place.region || '')}</span><button type="button" class="map-popup-button" data-location-id="${escapeMapText(place.id || '')}">EXPLORE THIS PLACE ↗</button></div>`;
-      marker.bindPopup(popup);
-      marker.on('popupopen', event => {
-        const button = event.popup.getElement()?.querySelector('button[data-location-id]');
-        if (button) button.onclick = () => showLocationDetails(place);
-      });
-    });
-    if (bounds.length > 1) mapInstance.fitBounds(bounds, { padding: [24, 24], maxZoom: 7 });
-    else if (bounds.length === 1) mapInstance.setView(bounds[0], 10);
-    if (!places.length) {
-      const note = document.createElement('p');
-      note.className = 'map-fallback';
-      note.textContent = 'No places have been added yet. Add your first destination to travel-locations.json.';
-      el.append(note);
-    }
+    const response=await fetch('./journal-locations.json');
+    if(!response.ok)throw new Error('Could not load journal locations');
+    const data=await response.json();
+    const places=Array.isArray(data.locations)?data.locations.filter(p=>p&&typeof p.name==='string'&&typeof p.id==='string'):[];
+    if(!places.length){list.innerHTML='<p class="journal-loading">No places have been added yet.</p>';return;}
+    list.innerHTML=places.map((p,i)=>
+      `<button class="journal-place-row" type="button" data-journal-place="${escapeMapText(p.id)}"><span class="journal-place-number">${String(i+1).padStart(2,'0')}</span><span class="journal-place-name">${escapeMapText(p.name)}</span><span class="journal-place-region">${escapeMapText(p.region||'')}</span><span class="journal-place-arrow" aria-hidden="true">↗</span></button>`
+    ).join('');
+    list.querySelectorAll('[data-journal-place]').forEach(button=>button.addEventListener('click',()=>{
+      showJournalPlace(places.find(p=>p.id===button.dataset.journalPlace));
+    }));
   } catch {
-    mapInstance = null;
-    el.innerHTML = '<p class="map-fallback" role="status">The travel map could not load its locations. Check your connection and try again.</p>';
+    list.innerHTML='<p class="journal-loading" role="status">The Journal could not load. Please check your connection and try again.</p>';
   }
 }
 function openPanel(name) {
@@ -179,11 +150,11 @@ function openPanel(name) {
   modalContent.replaceChildren(template.content.cloneNode(true));
   backdrop.hidden = false;
   document.body.style.overflow = 'hidden';
-  const activeKey = name === 'map' || name === 'rides' || name === 'notes' ? 'travel'
+  const activeKey = name === 'journal' ? 'travel'
     : name === 'photos' ? 'photos' : name === 'moon' ? 'moon' : 'about';
   setActiveNavigation(activeKey);
   modalClose.focus();
-  if (name === 'map') window.setTimeout(initMap, 100);
+  if (name === 'journal') window.setTimeout(initJournal, 50);
   if (name === 'contactcard') initContactCard();
   if (name === 'moon') initMoonRoom();
 }
@@ -192,7 +163,6 @@ function closePanel(restoreFocus = true) {
   backdrop.hidden = true;
   document.body.style.overflow = '';
   modalContent.replaceChildren();
-  if (mapInstance) { mapInstance.remove(); mapInstance = null; }
   if (restoreFocus) previousFocus?.focus();
 }
 exploreButton?.addEventListener('click', openExplore);

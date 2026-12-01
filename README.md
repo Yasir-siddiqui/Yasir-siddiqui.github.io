@@ -52,3 +52,8 @@ The homepage greeting is now a single-line, smaller heading. The Instagram foote
 - Footer tagline: “A little bit of everything.”
 - Instagram section label: “Recently, on Instagram.”
 - Explore prompt: “Have a look ↗”.
+
+
+## Journal update
+
+The former interactive Travel Map and Ride Log have been replaced by one minimal Journal section. It lists places by name and region; selecting a place opens its own view for Instagram posts. Place data and real post links are maintained in `journal-locations.json`. No Instagram URLs or user photographs have been fabricated.

@@ -311,3 +311,38 @@ body{background:var(--bg)}
 @media(max-width:760px){
   .home h1{font-size:clamp(39px,10vw,52px);line-height:1.05}
 }
+
+
+/* Minimal Journal: place names first, photographs and Instagram posts on demand */
+.journal-place-list{margin-top:28px;border-top:1px solid var(--line)}
+.journal-place-row{
+  width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) minmax(120px,auto) 22px;
+  align-items:center;gap:14px;padding:17px 4px;border:0;border-bottom:1px solid var(--line);
+  background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s,padding .2s;
+}
+.journal-place-row:hover,.journal-place-row:focus-visible{background:rgba(66,108,104,.07);padding-left:12px;padding-right:12px}
+.journal-place-number{font:10px "DM Mono",monospace;color:#8b9186}
+.journal-place-name{font:600 23px/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+.journal-place-region{font:9px "DM Mono",monospace;letter-spacing:.04em;color:#7b847b;text-align:right}
+.journal-place-arrow{font-size:17px;color:var(--accent);text-align:right}
+.journal-loading{padding:18px 0;color:#7b847b;font:11px "DM Mono",monospace}
+.journal-edit-note{margin-top:22px;color:#81877e;font:9px "DM Mono",monospace;letter-spacing:.04em}
+.journal-place-detail{margin-top:30px;padding-top:23px;border-top:1px solid var(--line)}
+.journal-back{border:0;background:transparent;padding:0 0 22px;color:var(--accent);font:10px "DM Mono",monospace;cursor:pointer}
+.journal-place-detail h3{margin:12px 0 2px;font:600 clamp(38px,6vw,58px)/1 "Cormorant Garamond",serif;color:var(--ink)}
+.journal-place-location{margin:0 0 22px;color:#7b847b;font:9px "DM Mono",monospace;letter-spacing:.05em}
+.journal-post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.journal-post-card{display:block;min-width:0;color:var(--ink);text-decoration:none}
+.journal-post-card img,.journal-post-no-image{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e5ddcc}
+.journal-post-no-image{display:grid;place-items:center;color:#7b847b;font:10px "DM Mono",monospace}
+.journal-post-card>span{display:block;padding-top:8px;font:10px "DM Mono",monospace;color:var(--accent)}
+.journal-post-empty{margin-top:20px;padding:22px;background:#e8e0d0;border:1px solid var(--line)}
+.journal-post-empty>span{font:10px "DM Mono",monospace;color:var(--accent)}
+.journal-post-empty p{margin:8px 0 0;color:#68746b;font:12px/1.7 "Manrope",sans-serif}
+@media(max-width:600px){
+ .journal-place-row{grid-template-columns:28px minmax(0,1fr) 20px;gap:9px;padding:15px 2px}
+ .journal-place-name{font-size:21px}
+ .journal-place-region{grid-column:2;grid-row:2;text-align:left;margin-top:-5px;font-size:8px}
+ .journal-place-arrow{grid-column:3;grid-row:1/3}
+ .journal-post-grid{gap:10px}
+}

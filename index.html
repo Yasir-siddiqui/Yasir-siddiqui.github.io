@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172c32">
-<meta name="description" content="Yasir — travel, two wheels, photography, places and stories from the road.">
+<meta name="description" content="Yasir Siddiqui — a personal journal of places, photographs, discoveries and everyday thoughts.">
 <meta property="og:title" content="Yasir Siddiqui — Personal Journal"><meta property="og:description" content="A personal journal of journeys, photographs, places and passing thoughts."><meta property="og:type" content="website">
 <meta property="og:url" content="https://yasirsiddiqui.github.io/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Yasir Siddiqui — Personal Journal">
 <link rel="canonical" href="https://yasirsiddiqui.github.io/"><link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -9,8 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><script type="module" src="https://w.behold.so/widget.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head><body>
 <a class="skip-link" href="#mainContent">Skip to content</a>
 <div class="page-loader" id="pageLoader"><span class="loader-mark">Y<span>.</span></span><span class="loader-line"><i></i></span><small>OPENING THE JOURNAL</small></div>
@@ -19,7 +17,7 @@
   <a class="brand" href="./" aria-label="Yasir home">Y<span>.</span></a>
   <nav class="desktop-nav" aria-label="Main navigation">
     <button class="nav-link is-active" data-home="true" data-nav-key="home">Home</button>
-    <button class="nav-link" data-panel="map" data-nav-key="travel">Travel</button>
+    <button class="nav-link" data-panel="journal" data-nav-key="travel">Journal</button>
     <button class="nav-link" data-panel="photos" data-nav-key="photos">Photos</button>
     <button class="nav-link" data-panel="moon" data-nav-key="moon">Moon</button>
     <button class="nav-link" data-panel="about" data-nav-key="about">About</button>
@@ -34,7 +32,7 @@
 
 <nav class="mobile-dock" aria-label="Mobile navigation">
   <button class="dock-item is-active" data-home="true" data-nav-key="home" aria-label="Home"><span class="dock-icon">⌂</span><small>Home</small></button>
-  <button class="dock-item" data-panel="map" data-nav-key="travel" aria-label="Travel"><span class="dock-icon">⌖</span><small>Travel</small></button>
+  <button class="dock-item" data-panel="journal" data-nav-key="travel" aria-label="Journal"><span class="dock-icon">⌖</span><small>Journal</small></button>
   <button class="dock-item" data-panel="photos" data-nav-key="photos" aria-label="Photos"><span class="dock-icon">▧</span><small>Photos</small></button>
   <button class="dock-item" data-panel="moon" data-nav-key="moon" aria-label="Moon Room"><span class="dock-icon">☾</span><small>Moon</small></button>
   <button class="dock-item dock-explore" id="mobileExploreButton" aria-label="Explore all sections" aria-expanded="false" aria-controls="exploreOverlay"><span class="dock-icon">＋</span><small>Explore</small></button>
@@ -50,9 +48,7 @@
     <h2>Explore.</h2>
     <div class="explore-list">
       <button data-home="true" data-nav-key="home"><small>01</small><span>Home</span><b>↗</b></button>
-      <button data-panel="map" data-nav-key="travel"><small>02</small><span>Travel map</span><b>↗</b></button>
-      <button data-panel="rides" data-nav-key="travel"><small>03</small><span>Ride log</span><b>↗</b></button>
-      <button data-panel="notes" data-nav-key="travel"><small>04</small><span>Field notes</span><b>↗</b></button>
+      <button data-panel="journal" data-nav-key="travel"><small>02</small><span>Journal</span><b>↗</b></button>
       <button data-panel="photos" data-nav-key="photos"><small>05</small><span>Photography</span><b>↗</b></button>
       <button data-panel="moon" data-nav-key="moon"><small>06</small><span>The Moon Room</span><b>↗</b></button>
       <button data-panel="about" data-nav-key="about"><small>07</small><span>About</span><b>↗</b></button>
@@ -61,7 +57,7 @@
       <a href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer"><small>10</small><span>Instagram profile</span><b>↗</b></a>
     </div>
   </div>
-  <div class="explore-bottom"><span>YASIR SIDDIQUI · GUJARAT, INDIA</span><span>TRAVEL · PHOTOGRAPHY · EVERYDAY CURIOSITY</span></div>
+  <div class="explore-bottom"><span>YASIR SIDDIQUI · GUJARAT, INDIA</span><span>PHOTOGRAPHY · PLACES · EVERYDAY CURIOSITY</span></div>
 </div>
 <section class="home"><div class="hero-copy"><h1>Well, hello there.</h1><p class="lede">I'm Yasir.</p><p class="hero-intro">This is my little corner of the internet. A place for pretty much anything and everything — photographs, travels, random thoughts, things I find interesting, things I write, things I discover, and whatever else crosses my mind.<br><br>No specific theme, no particular order, and definitely no fixed plans. I might add new things, try something different or completely change what's here along the way.<br><br>Basically, a little bit of everything. Welcome!</p></div>
 </section>
@@ -74,29 +70,16 @@
 <div class="modal-top"><span class="modal-brand">Y<span>.</span> / PERSONAL JOURNAL</span><button class="modal-close" id="modalClose">CLOSE ✕</button></div><div id="modalContent"></div></section></div>
 
 <template id="about-template"><span class="section-kicker">01 / THE PERSON</span><h2 id="modalTitle">Somewhere between<br><em>the road</em> and the story.</h2><div class="prose"><p>I'm Yasir, based in Gujarat, India. I travel in different ways — sometimes on my motorcycle, sometimes by train or car — and I enjoy photographing places, exploring old streets and architecture, spending time in nature, and noticing the small things along the way.</p><p>This website is a personal space for all sorts of things: journeys, photographs, notes, discoveries, interests and whatever else I feel like adding.</p></div><a class="panel-link" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer">FOLLOW @YASIRSIDDIQUI.__ ↗</a></template>
-<template id="map-template"><span class="section-kicker">02 / PLACES & PIN DROPS</span><h2 id="modalTitle">A map of <em>moments.</em></h2><p class="prose">Places I have been, pinned on the map. Select a marker to see a little more, and follow the link to the Instagram post when one is added.</p><div id="travelMap" class="travel-map" aria-label="Interactive map of places visited"></div><div class="map-legend">SELECT A PIN TO EXPLORE A PLACE · INSTAGRAM POSTS LINKED WHEN AVAILABLE</div><section id="locationDetails" class="location-details" hidden aria-live="polite"></section><p class="map-edit-note">New places and Instagram links can be added in <code>travel-locations.json</code>.</p></template>
-<template id="rides-template"><span class="section-kicker">03 / THE ROAD LOG</span><h2 id="modalTitle">Miles, places<br>and <em>memories.</em></h2>
-<p class="prose">A record of some journeys made from Vapi and around Gujarat. The list includes motorcycle rides as well as other city visits — not every journey was on two wheels.</p>
-<div class="entry-list">
-<article><small>12 MAY 2025 · APPROX. 200 KM ROUND TRIP</small><h3>Ahura & Nargol Beach</h3><p>Vapi → Ahura → Nargol. A coastal ride to the beach.</p></article>
-<article><small>15 JUN 2025 · APPROX. 100 KM ROUND TRIP · SOLO</small><h3>Dudhani</h3><p>Vapi → Dudhani. A solo ride out from home.</p></article>
-<article><small>22 JUN 2025 · APPROX. 380 KM ROUND TRIP</small><h3>Don Hills</h3><p>Vapi → Dharampur → Vansda → Don Hill Station.</p></article>
-<article><small>13 JUL 2025 · APPROX. 220 KM ROUND TRIP</small><h3>Wilson Hills & Gundiya</h3><p>Vapi → Valsad → Dharampur → Wilson Hills → Gundiya.</p></article>
-<article><small>21 SEP 2025 · APPROX. 110 KM ROUND TRIP · SOLO</small><h3>Kolvera Hill Station</h3><p>Vapi → Kolvera.</p></article>
-<article><small>20 OCT 2025 · APPROX. 250 KM ROUND TRIP · SOLO</small><h3>Jawhar Hill Station</h3><p>Vapi → Silvassa → Khanvel → Jawhar.</p></article>
-<article><small>DEC 2025 · APPROX. 100 KM ROUND TRIP · SOLO</small><h3>Daman — Jampore, Devka & beyond</h3><p>Vapi → Kacchigam → Daman.</p></article>
-<article><small>28 DEC 2025 · APPROX. 600 KM ROUND TRIP · SOLO</small><h3>Statue of Unity</h3><p>Vapi → Valsad → Surat → Ankleshwar → Rajpipla → Kevadia.</p></article>
-<article><small>18 JAN 2026 · APPROX. 350 KM ROUND TRIP · PARTIAL SOLO</small><h3>Saputara</h3><p>Valsad → Dharampur → Waghai → Saputara.</p></article>
-</div>
-<div class="journal-subsection"><span class="section-kicker">OTHER JOURNEYS / CITY VISITS</span><p class="prose">Mumbra · Mumbai · Surat · Vadodara · Delhi · Kanpur and other places. These are recorded separately from the motorcycle ride log; dates and transport details can be added whenever you want.</p></div>
-<div class="journal-subsection"><span class="section-kicker">SOMEDAY / DESTINATIONS ON THE LIST</span><div class="destination-list">
-<span>Igatpuri · Bhavali Dam · Camel Valley <small>~420–450 KM</small></span><span>Trimbakeshwar <small>~400–420 KM</small></span><span>Ahwa Sunset Point, Dang <small>~360–380 KM</small></span><span>Khodala · Vaitarna Dam <small>~320–340 KM</small></span><span>Hatgad Fort <small>~300–320 KM</small></span><span>Ajmalghad <small>~280–300 KM</small></span><span>Saphale Ghat · Vaitarna · Tansa <small>~240–260 KM</small></span><span>Sutharpada <small>~220–240 KM</small></span><span>Moti Korval Hill Station <small>~200–220 KM</small></span><span>Kelwa Beach · Mahim Beach <small>~200–210 KM</small></span><span>Bordi Beach · Tithal Beach <small>~160–180 KM</small></span><span>Songadh, Moulipada side <small>~150–160 KM</small></span><span>Fatepur <small>~140 KM</small></span><span>Kaprada <small>~120–130 KM</small></span><span>Vandri Lake <small>~110 KM</small></span>
-</div><p class="prose destination-extra">Also on the list: Chankapur Dam, Koshmal Dang, Netrang – Purna Wildlife Sanctuary, Shoolpaneshwar Wildlife Sanctuary, Ambapada, Devdha Dam, Kuldurg Fort, Triple Lakes Boisar, Vaitarna, Tansa and the beaches at Kelwa, Mahim, Bordi, Tithal and Nargol. “Khadval Kaprada” is kept as written for now.</p></div>
+<template id="journal-template">
+<span class="section-kicker">02 / THE JOURNAL</span>
+<h2 id="modalTitle">Places I've been.<br><em>Moments I've kept.</em></h2>
+<p class="prose">A little collection of places and memories. Choose a place to see the photographs and Instagram posts from there.</p>
+<div class="journal-place-list" id="journalPlaceList" aria-label="Places in the journal"><p class="journal-loading">Loading places…</p></div>
+<section class="journal-place-detail" id="journalPlaceDetail" hidden aria-live="polite"></section>
+<p class="journal-edit-note">More places and Instagram posts will be added as the collection grows.</p>
 </template>
-<template id="notes-template"><span class="section-kicker">04 / FIELD NOTES</span><h2 id="modalTitle">What stays with <em>you.</em></h2><div class="entry-list">
-<article><small>NOTE 001 / DELHI</small><h3>The city that got under my skin.</h3><p>A city that can feel chaotic and crowded — and somehow still reveal beauty in its layers of history, streets and people.</p></article>
-<article><small>NOTE 002 / TRAVEL</small><h3>Travel makes you look again.</h3><p>Seeing how other people live, and the hardships many carry, has a way of making you quieter, humbler and more grateful.</p></article>
-<article><small>NOTE 003 / WHY I RIDE</small><h3>It’s never just about the miles.</h3><p>Some rides are about the destination. Others are about the silence, changing landscapes and being completely present.</p></article></div></template>
+
+
 <template id="photos-template"><span class="section-kicker">05 / PHOTOGRAPHY</span><h2 id="modalTitle">Seen along <em>the way.</em></h2><p class="prose">My photography lives in the Instagram feed — travel frames, architecture, city details, nature and moments from the road.</p>
 <div class="photo-note"><span>01</span><div><strong>TRAVEL & ARCHITECTURE</strong><small>Old cities, mosques, forts and streets.</small></div></div><div class="photo-note"><span>02</span><div><strong>ROADS & NATURE</strong><small>Motorcycle journeys, hills and open landscapes.</small></div></div><div class="photo-note"><span>03</span><div><strong>EVERYDAY OBSERVATIONS</strong><small>Small details that deserve a second look.</small></div></div><a class="panel-link" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer">VIEW PHOTOGRAPHY ON INSTAGRAM ↗</a></template>
 <template id="collab-template"><span class="section-kicker">06 / WORK WITH ME</span><h2 id="modalTitle">Let's make something <em>meaningful.</em></h2><div class="prose"><p>For travel collaborations, creative projects, photography, features or simply a conversation — feel free to reach out.</p><p><strong>Based in</strong> Gujarat, India<br><strong>Open to</strong> thoughtful travel and creative partnerships</p></div><a class="contact-button" href="mailto:hello@yasirsiddiqui.com">GET IN TOUCH ↗</a><a class="panel-link" href="https://ig.me/m/yasirsiddiqui.__" target="_blank" rel="noopener noreferrer">OR SEND AN INSTAGRAM DM ↗</a></template>

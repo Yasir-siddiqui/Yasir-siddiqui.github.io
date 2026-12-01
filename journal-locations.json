@@ -1,0 +1,109 @@
+{
+  "locations": [
+    {
+      "id": "ahura-nargol",
+      "name": "Ahura & Nargol Beach",
+      "place": "Nargol",
+      "region": "Valsad, Gujarat, India",
+      "posts": []
+    },
+    {
+      "id": "dudhani",
+      "name": "Dudhani",
+      "place": "Dudhani",
+      "region": "Dadra and Nagar Haveli, India",
+      "posts": []
+    },
+    {
+      "id": "don-hills",
+      "name": "Don Hills",
+      "place": "Don, Dang",
+      "region": "Gujarat, India",
+      "posts": []
+    },
+    {
+      "id": "wilson-hills-gundiya",
+      "name": "Wilson Hills & Gundiya",
+      "place": "Dharampur and Gundiya",
+      "region": "Valsad, Gujarat, India",
+      "posts": []
+    },
+    {
+      "id": "kolvera",
+      "name": "Kolvera Hill Station",
+      "place": "Kolvera",
+      "region": "Gujarat, India",
+      "posts": []
+    },
+    {
+      "id": "jawhar",
+      "name": "Jawhar Hill Station",
+      "place": "Jawhar",
+      "region": "Palghar, Maharashtra, India",
+      "posts": []
+    },
+    {
+      "id": "daman",
+      "name": "Daman",
+      "place": "Jampore, Devka and Daman",
+      "region": "Daman, India",
+      "posts": []
+    },
+    {
+      "id": "statue-of-unity",
+      "name": "Statue of Unity",
+      "place": "Ekta Nagar, Kevadia",
+      "region": "Narmada, Gujarat, India",
+      "posts": []
+    },
+    {
+      "id": "saputara",
+      "name": "Saputara",
+      "place": "Saputara",
+      "region": "Dang, Gujarat, India",
+      "posts": []
+    },
+    {
+      "id": "mumbra",
+      "name": "Mumbra",
+      "place": "Mumbra, Thane",
+      "region": "Maharashtra, India",
+      "posts": []
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "place": "Mumbai",
+      "region": "Maharashtra, India",
+      "posts": []
+    },
+    {
+      "id": "surat",
+      "name": "Surat",
+      "place": "Surat",
+      "region": "Gujarat, India",
+      "posts": []
+    },
+    {
+      "id": "vadodara",
+      "name": "Vadodara",
+      "place": "Vadodara",
+      "region": "Gujarat, India",
+      "posts": []
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "place": "Delhi",
+      "region": "National Capital Territory of Delhi, India",
+      "posts": []
+    },
+    {
+      "id": "kanpur",
+      "name": "Kanpur",
+      "place": "Kanpur Nagar",
+      "region": "Uttar Pradesh, India",
+      "posts": []
+    }
+  ]
+}
