@@ -28,7 +28,7 @@ The supplied Instagram links are direct links, not embedded Instagram media. A p
 
 ## Add Moon photographs
 
-Put your own photographs in `moon-archive/` and add their details to `moon-photos.json`. See `MOON-ROOM-GUIDE.md`. The archive is intentionally empty until you add the actual image files.
+Keep your original photographs in `moon-archive/` and manage the gallery list in `moon-photos.json`. The current manifest includes the 14 JPG filenames from your archive screenshot and excludes the six HEIC entries. Thumbnails use native lazy loading and asynchronous decoding; full-size images load when opened. These code changes do not recompress the original files. See `MOON-ROOM-GUIDE.md`.
 
 ## External services
 
@@ -42,3 +42,14 @@ Put your own photographs in `moon-archive/` and add their details to `moon-photo
 - Confirm the Behold feed is active and publicly embeddable.
 - Add only contact details and photographs you want publicly visible.
 - Check the site on a phone after publishing.
+
+## Latest quality and accessibility update
+
+- Added fuller Open Graph and Twitter sharing metadata.
+- Improved status announcements and dialog labels.
+- Added touch-swipe navigation to the Moon Room lightbox, alongside keyboard arrows and Escape.
+- Improved mobile lightbox sizing, tap targets, and focus visibility.
+- Moon gallery supports optional `thumb` and `srcset` fields in `moon-photos.json`. Existing entries continue to use their `src` file; no image derivatives are generated automatically.
+- Journal and Moon Room images use lazy loading / async decoding where appropriate.
+
+For responsive Moon Room images, an entry may optionally include `thumb` (small preview path) and `srcset` (standard image srcset string). Keep `src` as the full-size image used by the lightbox. These fields are optional and the existing manifest remains compatible.

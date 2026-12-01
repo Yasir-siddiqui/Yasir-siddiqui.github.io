@@ -107,7 +107,7 @@ function showJournalPlace(place) {
   const postMarkup = posts.length
     ? `<div class="journal-post-grid">${posts.map(post => {
         const image = post.image
-          ? `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.caption || place.name)}" loading="lazy">`
+          ? `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.caption || place.name)}" loading="lazy" decoding="async">`
           : `<div class="journal-post-no-image">INSTAGRAM POST</div>`;
         return `<a class="journal-post-card" href="${escapeHtml(post.url)}" target="_blank" rel="noopener noreferrer">${image}<span>${escapeHtml(post.caption || 'View Instagram post')} ↗</span></a>`;
       }).join('')}</div>`
@@ -256,11 +256,13 @@ function renderMoonGallery() {
  }
  gallery.innerHTML = moonVisible.map((item,index) => `
    <button class="moon-card" type="button" data-moon-index="${index}" aria-label="Open ${escapeMoonText(item.title||'Moon photograph')}">
-     <img src="${escapeMoonAttr(item.src)}" alt="${escapeMoonAttr(item.title||'Moon photograph')}" loading="lazy">
+     <img src="${escapeMoonAttr(item.thumb || item.src)}"${item.srcset ? ` srcset="${escapeMoonAttr(item.srcset)}" sizes="(max-width: 560px) 48vw, (max-width: 900px) 30vw, 240px"` : ''} data-full-src="${escapeMoonAttr(item.src)}" alt="${escapeMoonAttr(item.title||'Moon photograph')}" loading="lazy" decoding="async" fetchpriority="low">
      <span>${escapeMoonText(item.date||'MOON ARCHIVE')}${item.location?' · '+escapeMoonText(item.location):''}</span>
    </button>`).join('');
  gallery.querySelectorAll('[data-moon-index]').forEach(button => {
    const image = button.querySelector('img');
+   image?.addEventListener('load', () => image.classList.add('is-loaded'), { once: true });
+   if (image?.complete && image.naturalWidth > 0) image.classList.add('is-loaded');
    image?.addEventListener('error', () => {
      button.classList.add('moon-card--missing');
      image.remove();
@@ -300,11 +302,16 @@ function openMoonLightbox(index) {
    image.removeAttribute('src');
    caption.textContent = 'This photograph could not be loaded.';
  };
- image.src = item.src;
+ image.removeAttribute('src');
  image.alt = item.title || 'Moon photograph';
+ image.loading = 'eager';
+ image.decoding = 'async';
+ image.fetchPriority = 'high';
+ image.src = item.src;
  const details = [item.title,item.date,item.location,item.camera,item.lens,item.settings].filter(Boolean);
  caption.textContent = details.join(' · ');
  box.hidden = false;
+ box.focus();
  document.querySelector('#moonLightboxClose')?.focus();
 }
 function closeMoonLightbox(){
@@ -315,6 +322,19 @@ function closeMoonLightbox(){
 }
 function moveMoonLightbox(direction){if(!moonVisible.length)return;moonLightboxIndex=(moonLightboxIndex+direction+moonVisible.length)%moonVisible.length;openMoonLightbox(moonLightboxIndex)}
 function initMoonRoom(){
+ const lightbox = document.querySelector('#moonLightbox');
+ if (lightbox && !lightbox.dataset.swipeReady) {
+   let touchStartX = 0, touchStartY = 0;
+   lightbox.addEventListener('touchstart', event => {
+     const touch = event.changedTouches[0]; touchStartX = touch.clientX; touchStartY = touch.clientY;
+   }, { passive: true });
+   lightbox.addEventListener('touchend', event => {
+     const touch = event.changedTouches[0];
+     const dx = touch.clientX - touchStartX, dy = touch.clientY - touchStartY;
+     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) moveMoonLightbox(dx < 0 ? 1 : -1);
+   }, { passive: true });
+   lightbox.dataset.swipeReady = 'true';
+ }
  updateMoonDisplay();
  loadMoonGallery();
  document.querySelector('#moonSearch')?.addEventListener('input',renderMoonGallery);

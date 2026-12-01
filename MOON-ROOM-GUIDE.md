@@ -1,31 +1,23 @@
-# Adding your 100+ moon photographs
+# Moon Room photo archive
 
-The Moon Room is ready. Your photographs are not included yet because you have not supplied the image files in this chat.
+The Moon Room manifest currently lists the 14 JPG photographs shown in your GitHub archive screenshot. The six HEIC entries have been excluded from `moon-photos.json` because browser support is inconsistent.
 
-## Add your photographs
-1. Open the `moon-archive` folder.
-2. Put your moon images inside it. Use simple filenames such as `moon-001.jpg`, `moon-002.jpg`, etc.
-3. Open `moon-photos.json`.
-4. Add one object per photograph inside the `photos` array. Example:
+## Add or remove photographs
+1. Keep image files inside `moon-archive/`.
+2. Edit `moon-photos.json` and add one entry per image in the `photos` array.
+3. Use browser-friendly JPG, PNG or WebP files.
+4. Keep paths relative and beginning with `moon-archive/`.
+
+Example:
 
 ```json
 {
   "src": "moon-archive/moon-001.jpg",
-  "title": "Full moon",
-  "date": "2026-11-29",
-  "location": "Vapi, Gujarat",
-  "phase": "full",
-  "camera": "iPhone 15 Pro",
-  "lens": "Main camera",
-  "settings": "Optional camera settings"
+  "title": "Moon photograph",
+  "date": "2026-11-29"
 }
 ```
 
-Supported phase filters: `full`, `gibbous`, `quarter`, `crescent`, `new`.
-You can leave unknown details out. Repeat the object for each photo. The gallery supports 100+ entries, search, phase filters, fullscreen viewing and previous/next navigation.
+The gallery uses native lazy loading and asynchronous image decoding for thumbnails. Full-screen images load only when opened. This improves when images are requested and how smoothly they are decoded, but it does not reduce the byte size of the original files. For a larger speed improvement, create smaller WebP/JPG derivatives and point the manifest to those files.
 
-## Important
-- Keep the image paths relative, beginning with `moon-archive/`.
-- Make sure filenames and capitalization match exactly.
-- For 100+ images, compress large originals to web-friendly JPEG or WebP files to keep the site fast.
-- The live phase and illumination are calculated approximately in the browser. This version does not claim exact moonrise or moonset times.
+Unknown camera, location and exposure details are intentionally omitted rather than guessed.

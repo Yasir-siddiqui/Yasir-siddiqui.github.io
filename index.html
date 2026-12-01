@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172c32">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172c32"><meta name="color-scheme" content="light">
 <meta name="description" content="Yasir Siddiqui — a personal journal of places, photographs, discoveries and everyday thoughts.">
-<meta property="og:title" content="Yasir Siddiqui — Personal Journal"><meta property="og:description" content="A personal space for photographs, places, discoveries and everyday thoughts."><meta property="og:type" content="website">
-<meta property="og:url" content="https://yasirsiddiqui.github.io/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Yasir Siddiqui — Personal Journal">
+<meta property="og:title" content="Yasir Siddiqui — Personal Journal"><meta property="og:description" content="A personal space for photographs, places, discoveries and everyday thoughts."><meta property="og:type" content="website"><meta property="og:site_name" content="Yasir Siddiqui — Atlas Journal"><meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://yasirsiddiqui.github.io/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Yasir Siddiqui — Personal Journal"><meta name="twitter:description" content="A personal space for photographs, places, discoveries and everyday thoughts.">
 <link rel="canonical" href="https://yasirsiddiqui.github.io/"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Yasir Siddiqui — Personal Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="styles.css"><script type="module" src="https://w.behold.so/widget.js"></script>
 </head><body>
 <a class="skip-link" href="#mainContent">Skip to content</a>
-<div class="page-loader" id="pageLoader"><span class="loader-mark">Y<span>.</span></span><span class="loader-line"><i></i></span><small>OPENING THE JOURNAL</small></div>
+<div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Opening the journal"><span class="loader-mark">Y<span>.</span></span><span class="loader-line"><i></i></span><small>OPENING THE JOURNAL</small></div>
 <main class="shell" id="mainContent">
 <header class="topbar">
   <a class="brand" href="./" aria-label="Yasir home">Y<span>.</span></a>
@@ -67,7 +67,7 @@
 <footer class="footer"><span>A little bit of everything.</span><span>© <span id="currentYear">2026</span> YASIR SIDDIQUI</span></footer></main>
 
 <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-<div class="modal-top"><span class="modal-brand">Y<span>.</span> / PERSONAL JOURNAL</span><button class="modal-close" id="modalClose">CLOSE ✕</button></div><div id="modalContent"></div></section></div>
+<div class="modal-top"><span class="modal-brand">Y<span>.</span> / PERSONAL JOURNAL</span><button class="modal-close" id="modalClose" type="button" aria-label="Close section">CLOSE ✕</button></div><div id="modalContent"></div></section></div>
 
 <template id="about-template"><span class="section-kicker">05 / THE PERSON</span><h2 id="modalTitle">A little about <em>me.</em></h2><div class="prose"><p>I'm Yasir, based in Gujarat, India. I travel in different ways — sometimes on my motorcycle, sometimes by train or car — and I enjoy photographing places, exploring old streets and architecture, spending time in nature, and noticing the small things along the way.</p><p>This website is a personal space for all sorts of things: photographs, places, notes, discoveries, interests and whatever else I feel like adding.</p></div><a class="panel-link" href="https://www.instagram.com/yasirsiddiqui.__/" target="_blank" rel="noopener noreferrer">FOLLOW @YASIRSIDDIQUI.__ ↗</a></template>
 <template id="journal-template">
@@ -113,7 +113,7 @@
 <div class="moon-journal-note"><span>THE MOON PHOTOGRAPHY JOURNAL</span><p>Keep the date, location, camera, lens and settings with each frame. Over time, this becomes a record not just of the moon, but of the nights you went out to photograph it.</p></div>
 </template>
 
-<div class="moon-lightbox" id="moonLightbox" hidden role="dialog" aria-modal="true" aria-label="Moon photograph viewer">
+<div class="moon-lightbox" id="moonLightbox" hidden role="dialog" aria-modal="true" aria-label="Moon photograph viewer" aria-describedby="moonLightboxCaption" tabindex="-1">
   <button class="moon-lightbox-close" id="moonLightboxClose" aria-label="Close photograph">×</button>
   <button class="moon-lightbox-prev" id="moonLightboxPrev" aria-label="Previous photograph">‹</button>
   <figure><img id="moonLightboxImage" alt=""><figcaption id="moonLightboxCaption"></figcaption></figure>
