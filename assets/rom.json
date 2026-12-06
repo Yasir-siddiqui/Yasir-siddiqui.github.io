@@ -1,0 +1,32 @@
+[
+    {
+        "romName": "Kernel",
+        "path": "notkernel",
+        "deviceData": [
+            {
+                "name": "lavender",
+                "builds": [
+                    {
+                        "name": "NotKernel-lavender.zip",
+                        "url": "https://forum.xda-developers.com/redmi-note-7/development/kernel-notkernel-t3988221/post80624071#post80624071"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "romName": "TWRP Recovery",
+        "path": "twrp",
+        "deviceData": [
+            {
+                "name": "tiare",
+                "builds": [
+                    {
+                        "name": "TWRP-Unofficial-tiare",
+                        "url": "https://forum.xda-developers.com/android/development/recovery-twrp-3-3-0-redmi-t3929282/amp/"
+                    }
+                ]
+            }
+        ]
+    }
+]

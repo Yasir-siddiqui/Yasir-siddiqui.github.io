@@ -1,0 +1,335 @@
+{
+  "locations": [
+    {
+      "id": "ahura-nargol",
+      "name": "Nargol & Ahura Coast",
+      "place": "Nargol, Valsad district",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A stretch of South Gujarat's coastline, where the pace slows down and the shoreline becomes the reason to pause. A little corner of the coast worth keeping in the journal.",
+      "posts": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Nargole_Beach.jpg",
+      "image_source": "https://commons.wikimedia.org/wiki/File:Nargole_Beach.jpg",
+      "image_credit": "Nichalp / Wikimedia Commons (CC BY 3.0)",
+      "photos": []
+    },
+    {
+      "id": "dudhani",
+      "name": "Dudhni",
+      "place": "Dudhni, Dadra and Nagar Haveli",
+      "region": "Dadra and Nagar Haveli and Daman and Diu, India",
+      "group": "Dadra and Nagar Haveli and Daman and Diu",
+      "description": "A lakeside escape surrounded by the green landscape of the former Dadra and Nagar Haveli region. The kind of place made for taking things slowly and enjoying the view.",
+      "posts": [
+        {
+          "caption": "Dudhni",
+          "url": "https://www.instagram.com/p/DMyHOzzTq87/"
+        }
+      ],
+      "image": "https://wanderon-images.gumlet.io/blogs/new/2024/08/dudhani-lake-.jpg",
+      "image_source": "https://wanderon.in/blogs/hirwa-van-garden-dadra-nagar-haveli",
+      "image_credit": "WanderOn",
+      "photos": []
+    },
+    {
+      "id": "don-hills",
+      "name": "Don Hill Station",
+      "place": "Don, Dang district",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A highland corner of the Dang region, known for its open landscapes and a change of pace from the city. A little reminder of how varied Gujarat can be.",
+      "posts": [
+        {
+          "caption": "Don Hills",
+          "url": "https://www.instagram.com/p/DN_b2kqk-nj/"
+        }
+      ],
+      "image": "https://i0.wp.com/www.tusktravel.com/blog/wp-content/uploads/2024/03/Don-Hill-Station-Gujarat.jpg?resize=1000%2C667",
+      "image_source": "https://www.tusktravel.com/blog/hill-stations-in-and-around-gujarat/",
+      "image_credit": "Tusk Travel",
+      "photos": []
+    },
+    {
+      "id": "wilson-hills-gundiya",
+      "name": "Wilson Hills & Gundiya",
+      "place": "Dharampur and Gundiya, Valsad district",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A journey into the hills around Dharampur, with Wilson Hills and nearby Gundiya making up a memorable part of the route. Green views, winding roads and a welcome change of scenery.",
+      "posts": [
+        {
+          "caption": "Wilson Hills",
+          "url": "https://www.instagram.com/p/DPHOA3KE6FK/"
+        }
+      ],
+      "image": "https://images.nativeplanet.com/img/2018/03/3-1520599800.jpg",
+      "image_source": "https://www.nativeplanet.com/travel-guide/to-the-incredible-wilson-hills-in-the-western-ghats-004584.html",
+      "image_credit": "NativePlanet",
+      "photos": []
+    },
+    {
+      "id": "kolvera",
+      "name": "Kolvera",
+      "place": "Kolvera, Gujarat",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A quieter stop in Gujarat's hill country. Kept here as a small travel memory, alongside the roads and places that make exploring close to home worthwhile.",
+      "posts": [
+        {
+          "caption": "Kolvera",
+          "url": "https://www.instagram.com/p/DO8nqYsCEIk/"
+        }
+      ],
+      "image": "https://images.bhaskarassets.com/web2images/960/2023/09/27/app_16957374036512e63bbed3e_img-20230926-wa0047.jpg",
+      "image_source": "https://www.divyabhaskar.co.in/local/gujarat/valsad/vapi/news/world-tourism-day-the-ethereal-beauty-of-colvera-hills-is-attracting-tourists-131902564.html",
+      "image_credit": "Divya Bhaskar",
+      "photos": []
+    },
+    {
+      "id": "jawhar",
+      "name": "Jawhar",
+      "place": "Jawhar, Palghar district",
+      "region": "Maharashtra, India",
+      "group": "Maharashtra",
+      "description": "A hill town in the Sahyadri region of Maharashtra, with a slower rhythm and a landscape that feels far removed from the bustle of the city.",
+      "posts": [
+        {
+          "caption": "Jawhar",
+          "url": "https://www.instagram.com/p/DQD-bRdDux6/"
+        }
+      ],
+      "image": "https://coinventmediastorage.blob.core.windows.net/media-storage-container/gphoto_ChIJz3PlC9Vp5zsReDPG2EtdJBA_0.jpg",
+      "image_source": "https://airial.travel/attractions/india/jawhar/jai-vilas-palace-jawhar-WGnuzptV",
+      "image_credit": "Airial",
+      "photos": []
+    },
+    {
+      "id": "daman",
+      "name": "Daman — The Coast",
+      "place": "Daman, including Jampore and Devka",
+      "region": "Dadra and Nagar Haveli and Daman and Diu, India",
+      "group": "Dadra and Nagar Haveli and Daman and Diu",
+      "description": "A coastal collection of familiar stops, from Jampore to Devka. Sea air, open horizons and several visits gathered into one place in the journal.",
+      "posts": [
+        {
+          "caption": "Daman",
+          "url": "https://www.instagram.com/p/DSXypAkk1gi/"
+        },
+        {
+          "caption": "Daman",
+          "url": "https://www.instagram.com/p/DZ-yQi2Dv-U/"
+        },
+        {
+          "caption": "Daman",
+          "url": "https://www.instagram.com/p/DaqWuhUkyFv/"
+        },
+        {
+          "caption": "Daman",
+          "url": "https://www.instagram.com/p/Dd5A8yoiJKy/"
+        }
+      ],
+      "image": "https://media.tripinvites.com/places/daman/devka-beach/beautiful-view-of-devka-beach.jpg",
+      "image_source": "https://www.tripinvites.com/places/daman/devka-beach/photos-of-devka-beach/",
+      "image_credit": "TripInvites",
+      "photos": []
+    },
+    {
+      "id": "statue-of-unity",
+      "name": "Statue of Unity — Ekta Nagar",
+      "place": "Ekta Nagar (Kevadia), Narmada district",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A visit to the Statue of Unity area, set beside the Narmada. A landmark destination and a memorable chapter from exploring eastern Gujarat.",
+      "posts": [
+        {
+          "caption": "Statue of Unity",
+          "url": "https://www.instagram.com/p/DS7Yl4PiC8s/"
+        }
+      ],
+      "image": "https://i0.wp.com/theconstructor.org/wp-content/uploads/2020/09/SOU.jpg?resize=1613%2C2048&ssl=1",
+      "image_source": "https://theconstructor.org/construction/statue-of-unity-structural-construction-features/61410/",
+      "image_credit": "The Constructor",
+      "photos": []
+    },
+    {
+      "id": "saputara",
+      "name": "Saputara",
+      "place": "Saputara, Dang district",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "Gujarat's hill station in the Dang region, known for its cooler air, green surroundings and views across the hills. A place to slow down and take it all in.",
+      "posts": [
+        {
+          "caption": "Saputara",
+          "url": "https://www.instagram.com/p/DT0F_S-iHfA/"
+        }
+      ],
+      "image": "https://4.bp.blogspot.com/-mg9u1A7ZCW0/UzpH9crUFBI/AAAAAAAAHbM/QYISlV--0_g/s1600/saputara_lake.jpg",
+      "image_source": "https://www.indianluxurytrains.com/blog/places-to-visit-in-india-in-july/",
+      "image_credit": "Indian Luxury Trains",
+      "photos": []
+    },
+    {
+      "id": "mumbra",
+      "name": "Mumbra",
+      "place": "Mumbra, Thane district",
+      "region": "Maharashtra, India",
+      "group": "Maharashtra",
+      "description": "A familiar part of the Mumbai Metropolitan Region, included here as its own stop among the places and everyday journeys worth remembering.",
+      "posts": [],
+      "image": "https://files.yappe.in/place/full/mumbra-hills-view-point-4701103.webp",
+      "image_source": "https://yappe.in/maharashtra/thane/mumbra-hills-view-point/447338",
+      "image_credit": "Yappe",
+      "photos": []
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "place": "Mumbai",
+      "region": "Maharashtra, India",
+      "group": "Maharashtra",
+      "description": "A city of contrasts, constant movement and countless little corners to notice. This entry gathers a moment from India's unmistakable city by the sea.",
+      "posts": [
+        {
+          "caption": "Mumbai",
+          "url": "https://www.instagram.com/p/DUVek9vjCFo/"
+        }
+      ],
+      "image": "https://arttour.ru/images/excursions/mumbaj.jpg",
+      "image_source": "https://arttour.ru/country/india/kurort/mumbaj/",
+      "image_credit": "Art Tour",
+      "photos": []
+    },
+    {
+      "id": "surat",
+      "name": "Surat",
+      "place": "Surat",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A South Gujarat city with its own pace and character. A place from closer to home, included among the everyday explorations and longer journeys alike.",
+      "posts": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Tapti_River%2C_Cable_bridge%2C_Surat.jpg/3840px-Tapti_River%2C_Cable_bridge%2C_Surat.jpg",
+      "image_source": "https://commons.wikimedia.org/wiki/File:Tapti_River,_Cable_bridge,_Surat.jpg",
+      "image_credit": "Wikimedia Commons",
+      "photos": []
+    },
+    {
+      "id": "vadodara",
+      "name": "Vadodara",
+      "place": "Vadodara",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A city in central Gujarat with a strong sense of history and culture. One more stop in the growing record of places explored across the state.",
+      "posts": [],
+      "image": "https://s7ap1.scene7.com/is/image/incredibleindia/laxmi-vilas-palace-vadodara-gujarat-attr-about?qlt=82&ts=1751459756636",
+      "image_source": "https://www.incredibleindia.gov.in/en/gujarat/vadodara/laxmi-vilas-palace",
+      "image_credit": "Incredible India",
+      "photos": []
+    },
+    {
+      "id": "delhi",
+      "name": "New Delhi & Old Delhi",
+      "place": "Delhi, National Capital Territory",
+      "region": "Delhi, India",
+      "group": "Delhi",
+      "description": "A city where old streets, grand monuments and everyday life sit side by side. From historic quarters to wide avenues, Delhi offers a lot to take in, even in a short visit.",
+      "posts": [
+        {
+          "caption": "Delhi",
+          "url": "https://www.instagram.com/p/DgPWhe6o8q9/"
+        },
+        {
+          "caption": "Delhi",
+          "url": "https://www.instagram.com/p/DgZUqnckwUQ/"
+        }
+      ],
+      "image": "https://static.toiimg.com/thumb/resizemode-4%2Cwidth-1280%2Cheight-720%2Cmsid-123379408/123379408.jpg",
+      "image_source": "https://timesofindia.indiatimes.com/life-style/travel/destinations/humayuns-tomb-and-bega-begum-the-forgotten-love-story-behind-delhis-iconic-monument/photostory/123379394.cms",
+      "image_credit": "Times of India",
+      "photos": []
+    },
+    {
+      "id": "kanpur",
+      "name": "Kanpur",
+      "place": "Kanpur Nagar district",
+      "region": "Uttar Pradesh, India",
+      "group": "Uttar Pradesh",
+      "description": "A major city in the heart of Uttar Pradesh and a place with its own familiar rhythm. Kept here as part of the journal's Uttar Pradesh chapter.",
+      "posts": [],
+      "image": "https://s7ap1.scene7.com/is/image/incredibleindia/bramhavart-ghat-kanpur-blog-sho-body?qlt=82&ts=1726650047034",
+      "image_source": "https://www.incredibleindia.gov.in/en/uttar-pradesh/kanpur/dive-into-the-shopping-paradise-of-kanpur",
+      "image_credit": "Incredible India",
+      "photos": []
+    },
+    {
+      "id": "village-uttar-pradesh",
+      "name": "My Village — Uttar Pradesh",
+      "place": "Uttar Pradesh",
+      "region": "Uttar Pradesh, India",
+      "group": "Uttar Pradesh",
+      "description": "A more personal entry. Not every meaningful place needs a famous name; sometimes it is the village, the familiar surroundings and the memories attached to them that matter most.",
+      "posts": [
+        {
+          "caption": "A Village in Uttar Pradesh",
+          "url": "https://www.instagram.com/p/DfSUWIdk9Zr/"
+        }
+      ],
+      "image": "https://i.pinimg.com/736x/dd/41/ea/dd41eab6b1f97fca03cf2d386bc63209.jpg",
+      "image_source": "https://www.pinterest.com/pin/684265737158414168/",
+      "image_credit": "Pinterest",
+      "photos": []
+    },
+    {
+      "id": "silvassa",
+      "name": "Silvassa",
+      "place": "Silvassa, Dadra and Nagar Haveli",
+      "region": "Dadra and Nagar Haveli and Daman and Diu, India",
+      "group": "Dadra and Nagar Haveli and Daman and Diu",
+      "description": "A green, easy-going town surrounded by the landscapes of the former Dadra and Nagar Haveli region. A stop worth keeping among the quieter journeys close to home.",
+      "posts": [],
+      "image": "https://images.beyondyatra.com/dest/silvassa/places/dudhni-lake-silvassa-dadra-and-nagar-haveli-india-dadra-and-nagar-haveli-india_img_1.jpg",
+      "image_source": "https://www.beyondyatra.com/destinations/india/dadra-and-nagar-haveli-and-daman-and-diu/silvassa/places-to-visit/",
+      "image_credit": "Beyond Yatra",
+      "photos": []
+    },
+    {
+      "id": "udvada",
+      "name": "Udvada",
+      "place": "Udvada, Valsad district",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A coastal town in South Gujarat, known for its deep Parsi heritage and distinctive old-world character. A place where the journey is as much about atmosphere as the view.",
+      "posts": [],
+      "image": "https://cdn.i-scmp.com/sites/default/files/d8/images/methode/2019/09/26/77867cce-d90b-11e9-80eb-3aa57b6d2433_image_hires_145916.jpg",
+      "image_source": "https://www.scmp.com/author/shilpa-gupta",
+      "image_credit": "South China Morning Post",
+      "photos": []
+    },
+    {
+      "id": "purna-wildlife-sanctuary",
+      "name": "Purna Wildlife Sanctuary",
+      "place": "Dang district, Gujarat",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A forested stretch of the eastern Dang landscape, with dense greenery and the feeling of being well away from the everyday rush. A reminder of the wild side of South Gujarat.",
+      "posts": [],
+      "image": "https://gujarattourism.com/content/dam/gujrattourism/images/flora--fauna/purna-wildlife-sanctuary/Purna-Wildlife-Sanctuary-Thumbnail.jpg",
+      "image_source": "https://gujarattourism.com/south-zone/dang/purna-wildlife-sanctuary.html",
+      "image_credit": "Gujarat Tourism",
+      "photos": []
+    },
+    {
+      "id": "tithal",
+      "name": "Tithal Beach",
+      "place": "Tithal, Valsad district",
+      "region": "Gujarat, India",
+      "group": "Gujarat",
+      "description": "A familiar stretch of the South Gujarat coast, with its dark shoreline, open sea and changing evening light. A simple coastal stop that earns its place in the collection.",
+      "posts": [],
+      "image": "https://images.bhaskarassets.com/web2images/960/2023/11/15/31c396b5-550e-44ba-9189-265ff42032ce_1700057893432.jpg",
+      "image_source": "https://www.divyabhaskar.co.in/local/gujarat/valsad/news/a-large-number-of-revelers-enjoyed-their-diwali-vacation-at-the-seaside-including-tithal-beach-in-valsad-132147278.html",
+      "image_credit": "Divya Bhaskar",
+      "photos": []
+    }
+  ]
+}

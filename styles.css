@@ -1,0 +1,1013 @@
+*{box-sizing:border-box}
+:root{--bg:#171815;--fg:#f1eee6;--muted:#a6a397;--line:#ffffff20;--accent:#d97851}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:"Manrope",sans-serif}body{min-height:100svh}a{color:inherit;text-decoration:none}
+.shell{min-height:100svh;max-width:1550px;margin:auto;padding:0 clamp(22px,6vw,90px);display:flex;flex-direction:column;background:radial-gradient(ellipse at 76% 27%,#302b24 0%,#1e1f1b 30%,#171815 68%)}
+.topbar{height:72px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:20}
+.brand{font:600 32px "Cormorant Garamond",serif;letter-spacing:-.09em}.brand span,.modal-brand span{color:var(--accent)}
+.top-center,.follow-link,.eyebrow,.section-kicker,.aside-index,.aside-location,.feed-heading>a,.feed-foot,.footer,.menu-heading,.menu-panel button,.menu-panel a,.modal-brand,.modal-close,.photo-note small,.photo-note strong{font-family:"DM Mono",monospace;letter-spacing:.11em}
+.top-center{font-size:8px;color:#a6a397;display:flex;align-items:center;gap:8px}.top-center i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px #d97851}.top-center span{color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:22px}.follow-link{font-size:9px;border-bottom:1px solid #77766d;padding-bottom:5px}
+.menu-wrap{position:relative}.dots{width:37px;height:37px;border:1px solid #ffffff38;border-radius:50%;background:#ffffff08;color:var(--fg);font-size:25px;line-height:20px;cursor:pointer;transition:.2s}.dots:hover,.dots[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.menu-panel{position:absolute;right:0;top:49px;width:270px;padding:16px;background:#22231f;border:1px solid #ffffff27;box-shadow:0 18px 50px #0008;z-index:50}.menu-panel[hidden]{display:none}.menu-heading{font-size:8px;color:#9e9b90;display:flex;justify-content:space-between;padding:2px 3px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}.menu-heading span{color:var(--accent)}.menu-panel button,.menu-panel a{width:100%;border:0;border-bottom:1px solid #ffffff12;background:none;color:var(--fg);display:flex;align-items:center;gap:13px;text-align:left;padding:12px 3px;font-size:10px;cursor:pointer}.menu-panel button:hover,.menu-panel a:hover{color:var(--accent)}.menu-panel small{font-size:8px;color:#89867d}.menu-panel b{margin-left:auto;color:var(--accent);font-size:13px;font-weight:400}
+.home{display:flex;align-items:end;justify-content:space-between;padding:38px 0 22px;gap:20px}.eyebrow{display:flex;align-items:center;gap:10px;font-size:8px;color:#aaa79d}.eyebrow span:first-child{color:var(--accent)}.eyebrow i{width:19px;height:1px;background:#77746b}
+h1{font:500 clamp(58px,7.4vw,96px)/.84 "Cormorant Garamond",serif;letter-spacing:-.065em;margin:17px 0 12px}h1 em,h2 em{font-weight:500;color:var(--accent)}.lede{margin:0;color:#b4b0a6;font-size:12px;letter-spacing:.02em}
+.hero-aside{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding-bottom:7px}.aside-index,.aside-location{font-size:7px;color:#89867d}.aside-name{font:italic 19px "Cormorant Garamond",serif;color:#e9e4d9}
+.feed-section{border-top:1px solid var(--line);padding-top:15px;min-height:0}.feed-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}.section-kicker{font-size:8px;color:#969388}.feed-heading h2{font:500 23px "Cormorant Garamond",serif;margin:4px 0 0}.feed-heading h2 em{color:var(--accent)}.feed-heading>a{font-size:8px;color:#c8c3b7;border-bottom:1px solid #6e6a60;padding-bottom:4px}
+.feed-frame{background:#f6f4ee;border:1px solid #ffffff28;padding:10px 12px;min-height:150px;max-height:310px;overflow:auto;color:#222}.feed-frame behold-widget{display:block;min-height:130px}.feed-foot{display:flex;justify-content:space-between;font-size:7px;color:#858278;padding:9px 1px 10px}.feed-foot b{color:var(--accent);font-weight:400;margin-left:8px}
+.footer{margin-top:auto;min-height:35px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#77756c;font-size:7px}
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:#090a08c9;display:grid;place-items:center;padding:18px;backdrop-filter:blur(5px)}.modal-backdrop[hidden]{display:none}.modal{width:min(760px,100%);max-height:min(86svh,780px);overflow:auto;background:#f2efe7;color:#24241f;padding:22px clamp(20px,4vw,42px) 36px;box-shadow:0 25px 90px #0008;animation:modalEnter .24s cubic-bezier(.2,.7,.2,1)}.modal-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d7d2c7;padding-bottom:14px;margin-bottom:27px}.modal-brand{font-size:8px;color:#77746c}.modal-close{border:0;background:none;color:#45443e;font-size:8px;cursor:pointer}.modal h2{font:500 clamp(37px,5.5vw,57px)/1.03 "Cormorant Garamond",serif;letter-spacing:-.04em;margin:13px 0 22px}.prose{max-width:620px;color:#68665e;font-size:13px;line-height:1.85}.prose p{margin:0 0 12px}.prose strong{color:#292923}.panel-link{display:inline-block;margin-top:19px;border-bottom:1px solid #aaa397;padding-bottom:5px;font:8px "DM Mono",monospace;letter-spacing:.08em;color:#24241f}
+.photo-note{display:flex;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid #d5d0c5}.photo-note>span{font:italic 19px "Cormorant Garamond",serif;color:var(--accent)}.photo-note div{display:flex;flex-direction:column;gap:5px}.photo-note strong{font-size:8px}.photo-note small{font-size:8px;color:#77746c;letter-spacing:.03em}
+.contact-button{display:inline-block;background:#22231f;color:#f2efe7;padding:14px 18px;margin-top:12px;font:8px "DM Mono",monospace;letter-spacing:.1em;border:1px solid #22231f;cursor:pointer}.contact-card{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid #d5d0c5;background:#e9e5db;margin-top:20px}.contact-monogram{width:66px;height:66px;display:grid;place-items:center;border-radius:50%;background:#22231f;color:#f2efe7;font:600 34px "Cormorant Garamond",serif;letter-spacing:-.1em;flex-shrink:0}.contact-monogram span{color:var(--accent)}.contact-card>div:last-child{display:flex;flex-direction:column;gap:6px}.contact-card strong{font:500 22px "Cormorant Garamond",serif}.contact-card small{font:7px "DM Mono",monospace;letter-spacing:.1em;color:#77746c}.contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.contact-actions .contact-button{margin:0}.secondary-contact{background:transparent;color:#22231f}.secondary-contact:hover{background:#ded8ca}.contact-feedback{min-height:18px;font:8px "DM Mono",monospace;color:#77746c;margin-top:10px}
+.page-loader{position:fixed;inset:0;z-index:500;background:#171815;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease,visibility .45s ease}.page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}.loader-mark{font:600 54px "Cormorant Garamond",serif;letter-spacing:-.09em}.loader-mark span{color:var(--accent)}.loader-line{width:105px;height:1px;background:#ffffff25;overflow:hidden}.loader-line i{display:block;width:40%;height:100%;background:var(--accent);animation:loaderSweep .9s ease-in-out infinite alternate}.page-loader small{font:8px "DM Mono",monospace;letter-spacing:.2em;color:#99968c}
+@keyframes loaderSweep{from{transform:translateX(-5%)}to{transform:translateX(155%)}}@keyframes modalEnter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.shell{padding:0 18px}.topbar{height:62px}.top-center{font-size:6px;gap:5px}.follow-link{font-size:7px}.top-actions{gap:12px}.brand{font-size:29px}.home{padding:32px 0 18px;align-items:flex-start;flex-direction:column;gap:13px}.hero-aside{align-items:flex-start;gap:4px}.aside-index,.aside-location{font-size:6px}.aside-name{font-size:16px}h1{font-size:clamp(60px,16vw,88px);margin:15px 0 10px}.lede{font-size:11px}.feed-heading h2{font-size:20px}.feed-heading>a{font-size:7px}.feed-frame{padding:7px;max-height:320px}.feed-foot{font-size:6px}.footer{font-size:6px;min-height:32px}.footer span:nth-child(2){display:none}.menu-panel{right:-1px;width:min(270px,calc(100vw - 36px))}.modal{padding:18px 18px 28px;max-height:90svh}.contact-card{padding:15px}.contact-monogram{width:56px;height:56px}.contact-card strong{font-size:19px}.contact-actions .contact-button{flex:1 1 calc(50% - 8px);text-align:center;padding:13px 9px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* THE MOON ROOM */
+.moon-intro{font-size:12px;line-height:1.75;color:#77746c;max-width:560px;margin:-8px 0 20px}
+.moon-live{display:grid;grid-template-columns:minmax(180px,.9fr) 1.1fr;gap:20px;align-items:center;background:#101522;color:#f2f0e9;padding:22px;margin:18px 0 30px;overflow:hidden;position:relative}
+.moon-live:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff0b;border-radius:50%;right:-70px;top:-120px;pointer-events:none}
+.moon-visual-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.moon-orbit{width:min(190px,100%);aspect-ratio:1;border:1px solid #ffffff18;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#ffffff08 1px,transparent 1.5px);background-size:13px 13px}
+.moon-disc{width:67%;aspect-ratio:1;border-radius:50%;background:#e6e4d9;box-shadow:0 0 32px #d8d5c544,inset -10px -5px 20px #77766b55;position:relative;overflow:hidden}
+.moon-disc:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 35% 32%,#aaa99e 0 3%,transparent 4%),radial-gradient(ellipse at 64% 55%,#aaa99e 0 5%,transparent 6%),radial-gradient(ellipse at 45% 72%,#aaa99e 0 4%,transparent 5%),radial-gradient(ellipse at 70% 25%,#b9b8ad 0 7%,transparent 8%);opacity:.65}
+.moon-live-caption{font:7px "DM Mono",monospace;letter-spacing:.14em;color:#aeb8cc}
+.live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9ac69b;margin-right:7px;box-shadow:0 0 9px #9ac69b}
+.moon-data{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.moon-data div{display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #ffffff20;padding-bottom:10px}
+.moon-data small{font:7px "DM Mono",monospace;color:#aeb8cc;letter-spacing:.1em}
+.moon-data strong{font:500 17px "Cormorant Garamond",serif;color:#f2f0e9}
+.moon-section-heading{display:flex;align-items:end;justify-content:space-between;margin:24px 0 12px}
+.moon-section-heading h3{font:500 25px "Cormorant Garamond",serif;margin:5px 0 0}
+.moon-count{font:7px "DM Mono",monospace;color:#8b877d;letter-spacing:.08em}
+.moon-toolbar{display:flex;gap:8px;margin-bottom:14px}
+.moon-toolbar input,.moon-toolbar select{min-width:0;border:1px solid #d4cec2;background:#ebe7dd;color:#292923;padding:11px 10px;font:10px "Manrope",sans-serif}
+.moon-toolbar input{flex:1}.moon-toolbar select{width:145px}
+.moon-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.moon-card{border:0;padding:0;background:#171815;position:relative;aspect-ratio:1;overflow:hidden;cursor:zoom-in;text-align:left}
+.moon-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease,opacity .35s ease}
+.moon-card:hover img{transform:scale(1.045);opacity:.88}
+.moon-card span{position:absolute;left:8px;right:8px;bottom:8px;color:white;text-shadow:0 1px 7px #000;font:7px "DM Mono",monospace;letter-spacing:.04em}
+.moon-empty{grid-column:1/-1;padding:28px 18px;background:#e9e5db;color:#77746c;text-align:center;font-size:11px;line-height:1.7}
+.moon-empty code,.moon-hint code{font-family:"DM Mono",monospace;background:#e2ddd2;padding:2px 4px}
+.moon-hint{font-size:9px;line-height:1.7;color:#858176;margin:12px 0 25px}
+.moon-journal-note{border-top:1px solid #d5d0c5;padding:15px 0 0}
+.moon-journal-note span{font:7px "DM Mono",monospace;color:#88847a;letter-spacing:.12em}
+.moon-journal-note p{font:italic 16px/1.6 "Cormorant Garamond",serif;color:#59574f;max-width:570px}
+.moon-lightbox{position:fixed;inset:0;z-index:600;background:#05070df2;display:flex;align-items:center;justify-content:center;padding:55px 65px}
+.moon-lightbox[hidden]{display:none}
+.moon-lightbox figure{margin:0;max-width:min(100%,900px);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.moon-lightbox figure img{max-width:100%;max-height:75vh;object-fit:contain}
+.moon-lightbox figcaption{font:9px "DM Mono",monospace;color:#d5d6dc;text-align:center;line-height:1.7}
+.moon-lightbox button{position:absolute;border:1px solid #ffffff35;background:#ffffff10;color:white;width:38px;height:38px;border-radius:50%;font-size:23px;cursor:pointer}
+.moon-lightbox-close{top:18px;right:20px}.moon-lightbox-prev{left:18px;top:50%;transform:translateY(-50%)}.moon-lightbox-next{right:18px;top:50%;transform:translateY(-50%)}
+@media(max-width:560px){.moon-live{grid-template-columns:1fr;padding:18px}.moon-orbit{width:150px}.moon-data{gap:14px}.moon-data strong{font-size:15px}.moon-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.moon-toolbar{flex-direction:column}.moon-toolbar select{width:100%}.moon-section-heading h3{font-size:22px}.moon-count{font-size:6px}.moon-lightbox{padding:55px 18px}.moon-lightbox-prev{left:7px}.moon-lightbox-next{right:7px}}
+
+
+/* Navigation refresh: desktop horizontal links + mobile floating dock */
+.topbar{height:76px;gap:24px;position:sticky;top:0;background:var(--bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:0 2px}
+.desktop-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,42px);height:100%;margin-left:auto;margin-right:auto}
+.nav-link{height:100%;position:relative;border:0;background:none;color:var(--muted);font:500 10px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:0 2px;transition:color .2s}
+.nav-link:hover,.nav-link.is-active{color:var(--fg)}
+.nav-link.is-active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--fg);opacity:.75}
+.top-actions{gap:18px}
+.explore-trigger{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 13px;font:500 9px "DM Mono",monospace;letter-spacing:.1em;cursor:pointer;transition:background .2s,border-color .2s}
+.explore-trigger:hover{background:var(--panel);border-color:var(--muted)}
+.explore-trigger-icon{font-size:15px;line-height:10px}
+.mobile-dock{display:none}
+.explore-overlay{position:fixed;inset:0;z-index:500;background:#10110ff7;color:#f0eee7;overflow-y:auto;padding:clamp(22px,5vw,58px) clamp(22px,7vw,90px);display:flex;flex-direction:column;min-height:100dvh}
+.explore-overlay[hidden]{display:none}
+.explore-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff25;padding-bottom:18px}
+.explore-brand{font:600 32px "Cormorant Garamond",serif;letter-spacing:-.09em;color:#f0eee7}
+.explore-brand span{color:#a8a394}
+.explore-close{border:1px solid #ffffff35;background:transparent;color:#f0eee7;padding:10px 13px;font:9px "DM Mono",monospace;letter-spacing:.1em;cursor:pointer}
+.explore-close span{font-size:16px;margin-left:8px;vertical-align:-1px}
+.explore-content{width:min(100%,850px);margin:auto}
+.explore-eyebrow{font:9px "DM Mono",monospace;letter-spacing:.15em;color:#a8a394;margin:0 0 12px}
+.explore-content h2{font:400 clamp(42px,8vw,82px)/1 "Cormorant Garamond",serif;letter-spacing:-.045em;margin:0 0 30px}
+.explore-list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(22px,6vw,80px)}
+.explore-list button,.explore-list a{display:grid;grid-template-columns:34px 1fr 18px;align-items:center;gap:12px;padding:14px 0;border:0;border-top:1px solid #ffffff25;background:none;color:#e9e6de;text-align:left;text-decoration:none;cursor:pointer}
+.explore-list button:hover,.explore-list a:hover{color:#fff}
+.explore-list small{font:9px "DM Mono",monospace;color:#929083}
+.explore-list span{font:400 clamp(16px,2.3vw,23px) "Cormorant Garamond",serif}
+.explore-list b{font:400 13px "DM Mono",monospace;color:#99978e;text-align:right}
+.explore-bottom{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #ffffff25;padding-top:16px;margin-top:34px;font:8px "DM Mono",monospace;letter-spacing:.1em;color:#969489}
+@media(max-width:760px){
+ .topbar{height:64px;padding-bottom:0;gap:12px}
+ .top-center{display:none}
+ .desktop-nav{display:none}
+ .top-actions{margin-left:auto;gap:12px}
+ .follow-link{display:none}
+ .explore-trigger{padding:9px 11px}
+ .mobile-dock{position:fixed;z-index:90;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 26px));display:flex;align-items:stretch;justify-content:space-around;gap:2px;padding:7px 6px;background:#171916f2;border:1px solid #ffffff22;border-radius:18px;box-shadow:0 12px 38px #0005;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ .dock-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;border:0;background:transparent;color:#a5a49c;cursor:pointer;position:relative}
+ .dock-icon{font:20px/1.1 "Manrope",sans-serif}
+ .dock-item small{font:7px "DM Mono",monospace;letter-spacing:.02em}
+ .dock-item.is-active{color:#f4f0e8}
+ .dock-item.is-active:before{content:"";position:absolute;top:-7px;width:16px;height:2px;border-radius:2px;background:#e9e3d6}
+ .dock-explore .dock-icon{font-size:19px}
+ .explore-overlay{padding:20px 22px calc(26px + env(safe-area-inset-bottom))}
+ .explore-content{margin:42px 0}
+ .explore-content h2{margin-bottom:22px}
+ .explore-list{grid-template-columns:1fr}
+ .explore-list button,.explore-list a{padding:12px 0}
+ .explore-bottom{flex-direction:column;gap:7px;margin-top:auto}
+ body{padding-bottom:86px}
+}
+@media(min-width:761px){
+ .topbar{padding-left:0;padding-right:0}
+}
+
+
+/* Quality and accessibility refinements */
+.skip-link{position:fixed;top:10px;left:10px;z-index:1000;transform:translateY(-160%);padding:11px 14px;background:#f2efe7;color:#22231f;font:10px "DM Mono",monospace}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hero-intro{max-width:470px;margin:12px 0 0;color:#c3beb2;font-size:12px;line-height:1.75}
+.moon-card--missing{display:grid;place-items:center}
+.moon-missing-label{position:static!important;padding:12px;color:#f1eee6;font-size:9px!important;text-align:center}
+@media(max-width:650px){.hero-intro{font-size:11px;max-width:100%;line-height:1.7}}
+
+
+/* Homepage hero refinement */
+.home h1{font-size:clamp(42px,5.2vw,64px);line-height:.98;letter-spacing:-.045em;margin:8px 0 10px}
+.home{align-items:flex-start;padding-top:42px;padding-bottom:30px}
+.hero-intro{max-width:590px}
+@media(max-width:650px){.home h1{font-size:clamp(40px,11vw,54px);line-height:1.02}.home{padding-top:28px}}
+
+
+/* ATLAS JOURNAL — cohesive visual identity */
+:root{
+  --bg:#f1ebdd;
+  --fg:#203238;
+  --muted:#6f7771;
+  --line:rgba(32,50,56,.18);
+  --accent:#426c68;
+  --panel:#e5ddcc;
+  --ink:#172c32;
+  --sand:#c6a77b;
+  --sage:#9aab91;
+}
+html,body{background:var(--bg);color:var(--fg);font-family:"Manrope",sans-serif}
+body{background:var(--bg)}
+.shell{
+  max-width:1600px;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(154,171,145,.19),transparent 32%),
+    radial-gradient(ellipse at 8% 62%,rgba(198,167,123,.12),transparent 30%),
+    var(--bg);
+}
+.topbar{background:rgba(241,235,221,.91);border-bottom-color:var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand,.explore-brand{font-family:"Cormorant Garamond",serif;font-size:39px;color:var(--ink);font-weight:700}
+.brand span,.explore-brand span,.modal-brand span{color:var(--accent)}
+.nav-link{font-family:"DM Mono",monospace;color:#778078}
+.nav-link:hover,.nav-link.is-active{color:var(--ink)}
+.nav-link.is-active:after{background:var(--accent)}
+.follow-link{color:var(--ink);border-color:rgba(32,50,56,.35)}
+.explore-trigger{border-color:rgba(32,50,56,.25);color:var(--ink);font-family:"DM Mono",monospace}
+.explore-trigger:hover{background:var(--panel);border-color:var(--accent)}
+.home{position:relative;min-height:350px;padding:clamp(48px,8vw,104px) 0 54px}
+.home:after{
+  content:"";
+  position:absolute;right:clamp(0px,7vw,105px);top:50%;transform:translateY(-43%);
+  width:clamp(130px,19vw,250px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(66,108,104,.22);
+  box-shadow:0 0 0 18px rgba(66,108,104,.035),0 0 0 38px rgba(66,108,104,.025);
+  pointer-events:none;
+}
+.hero-copy{position:relative;z-index:1;max-width:690px}
+.home h1{font:600 clamp(54px,7.3vw,88px)/.88 "Cormorant Garamond",serif;letter-spacing:-.045em;color:var(--ink);margin:0 0 14px}
+.home h1 em{color:var(--accent);font-style:italic}
+.lede{font:600 13px "Manrope",sans-serif;color:var(--accent);letter-spacing:.04em}
+.hero-intro{max-width:590px;color:#59665f;font-size:13px;line-height:1.9;margin-top:17px}
+.feed-section{border-top:1px solid var(--line);padding-top:23px}
+.section-kicker,.feed-heading>a,.feed-foot,.footer,.modal-brand,.modal-close,.photo-note small,.photo-note strong{font-family:"DM Mono",monospace}
+.section-kicker{color:#778078}
+.feed-heading h2{font:600 36px/1 "Cormorant Garamond",serif;color:var(--ink);margin:7px 0 0}
+.feed-heading h2 em{color:var(--accent)}
+.feed-heading>a{color:#59665f;border-color:rgba(32,50,56,.3)}
+.feed-frame{background:#e9e3d6;border:1px solid rgba(32,50,56,.13);padding:12px;min-height:150px}
+.feed-foot{color:#788078}
+.feed-foot b{color:var(--accent)}
+.footer{border-top-color:var(--line);color:#7d8178}
+.modal-backdrop{background:rgba(23,44,50,.68);backdrop-filter:blur(7px)}
+.modal{background:var(--bg);color:var(--ink);border:1px solid rgba(32,50,56,.15);box-shadow:0 28px 90px rgba(23,44,50,.25)}
+.modal-top{border-color:var(--line)}
+.modal-brand{color:#7b8178}
+.modal-close{color:var(--ink)}
+.modal h2{font:600 clamp(42px,5.5vw,64px)/.98 "Cormorant Garamond",serif;color:var(--ink)}
+.modal h2 em{color:var(--accent)}
+.prose{color:#606d66;font-family:"Manrope",sans-serif;line-height:1.9}
+.prose strong{color:var(--ink)}
+.panel-link{color:var(--ink);border-color:var(--sand)}
+.photo-note{border-color:var(--line)}
+.photo-note>span{font:italic 24px "Cormorant Garamond",serif;color:var(--accent)}
+.photo-note strong{color:var(--ink)}
+.photo-note small{color:#778078}
+.contact-button{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.secondary-contact{background:transparent;color:var(--ink)}
+.secondary-contact:hover{background:var(--panel)}
+.contact-card{background:#e8e0d0;border-color:var(--line)}
+.contact-monogram{background:var(--ink);font-family:"Cormorant Garamond",serif}
+.contact-monogram span{color:var(--sage)}
+.contact-card strong{font:600 27px "Cormorant Garamond",serif;color:var(--ink)}
+.contact-card small{color:#788078}
+.contact-feedback{color:#788078}
+.page-loader{background:var(--ink)}
+.loader-mark{font:700 64px "Cormorant Garamond",serif}
+.loader-mark span{color:var(--sage)}
+.loader-line{background:#ffffff30}
+.loader-line i{background:var(--sage)}
+.page-loader small{color:#c1c7b9}
+:focus-visible{outline-color:var(--accent)}
+.explore-overlay{background:var(--ink);color:#f1ebdd}
+.explore-brand{color:#f1ebdd}
+.explore-brand span{color:var(--sage)}
+.explore-top,.explore-bottom{border-color:#ffffff2b}
+.explore-eyebrow,.explore-bottom{color:#b7c0b5}
+.explore-content h2{font:600 clamp(48px,8vw,88px)/.95 "Cormorant Garamond",serif}
+.explore-list button,.explore-list a{border-color:#ffffff28;color:#f1ebdd}
+.explore-list button:hover,.explore-list a:hover{color:#c6d0bd}
+.explore-list span{font:600 clamp(20px,2.5vw,27px) "Cormorant Garamond",serif}
+.explore-list small{color:#a7b4a7}
+.explore-list b{color:var(--sage)}
+.explore-close{border-color:#ffffff4a;color:#f1ebdd}
+.mobile-dock{background:rgba(23,44,50,.96);border-color:#ffffff2a;box-shadow:0 12px 38px rgba(23,44,50,.25)}
+.dock-item{color:#c1c9be}
+.dock-item.is-active{color:#fff}
+.dock-item.is-active:before{background:var(--sage)}
+.moon-live{background:#20363b}
+.moon-section-heading h3{font:600 28px "Cormorant Garamond",serif;color:var(--ink)}
+.moon-toolbar input,.moon-toolbar select{background:#e8e0d0;border-color:var(--line);color:var(--ink);font-family:"Manrope",sans-serif}
+.moon-empty{background:#e8e0d0;color:#68746b}
+.moon-empty code,.moon-hint code{background:#ded5c3}
+.moon-journal-note{border-color:var(--line)}
+.moon-journal-note span{color:#788078}
+.moon-journal-note p{font:italic 21px/1.5 "Cormorant Garamond",serif;color:#59665f}
+.moon-card{background:var(--ink)}
+@media(max-width:760px){
+ .home{min-height:0;padding:54px 0 40px}
+ .home:after{width:105px;right:4px;top:45%;opacity:.55}
+ .home h1{font-size:clamp(54px,14vw,76px);line-height:.9}
+ .hero-intro{font-size:12px;max-width:100%}
+ .feed-heading h2{font-size:31px}
+ .footer{padding:9px 0;gap:12px}
+}
+
+/* Homepage headline refinement */
+.home h1{
+  font:600 clamp(42px,5.2vw,64px)/1.02 "Cormorant Garamond",serif;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  margin:0 0 12px;
+  white-space:normal;
+}
+.home h1 em{font-style:normal;color:inherit}
+.footer{justify-content:flex-end;min-height:46px}
+@media(max-width:760px){
+  .home h1{font-size:clamp(39px,10vw,52px);line-height:1.05}
+}
+
+
+/* Minimal Journal: place names first, photographs and Instagram posts on demand */
+.journal-place-list{margin-top:28px;border-top:1px solid var(--line)}
+.journal-place-row{
+  width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) minmax(120px,auto) 22px;
+  align-items:center;gap:14px;padding:17px 4px;border:0;border-bottom:1px solid var(--line);
+  background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s,padding .2s;
+}
+.journal-place-row:hover,.journal-place-row:focus-visible{background:rgba(66,108,104,.07);padding-left:12px;padding-right:12px}
+.journal-place-number{font:10px "DM Mono",monospace;color:#8b9186}
+.journal-place-name{font:600 23px/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+.journal-place-region{font:9px "DM Mono",monospace;letter-spacing:.04em;color:#7b847b;text-align:right}
+.journal-place-arrow{font-size:17px;color:var(--accent);text-align:right}
+.journal-loading{padding:18px 0;color:#7b847b;font:11px "DM Mono",monospace}
+.journal-edit-note{margin-top:22px;color:#81877e;font:9px "DM Mono",monospace;letter-spacing:.04em}
+.journal-place-detail{margin-top:30px;padding-top:23px;border-top:1px solid var(--line)}
+.journal-back{border:0;background:transparent;padding:0 0 22px;color:var(--accent);font:10px "DM Mono",monospace;cursor:pointer}
+.journal-place-detail h3{margin:12px 0 2px;font:600 clamp(38px,6vw,58px)/1 "Cormorant Garamond",serif;color:var(--ink)}
+.journal-place-location{margin:0 0 22px;color:#7b847b;font:9px "DM Mono",monospace;letter-spacing:.05em}
+.journal-post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.journal-post-card{display:block;min-width:0;color:var(--ink);text-decoration:none}
+.journal-post-card img,.journal-post-no-image{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e5ddcc}
+.journal-post-no-image{display:grid;place-items:center;color:#7b847b;font:10px "DM Mono",monospace}
+.journal-post-card>span{display:block;padding-top:8px;font:10px "DM Mono",monospace;color:var(--accent)}
+.journal-post-empty{margin-top:20px;padding:22px;background:#e8e0d0;border:1px solid var(--line)}
+.journal-post-empty>span{font:10px "DM Mono",monospace;color:var(--accent)}
+.journal-post-empty p{margin:8px 0 0;color:#68746b;font:12px/1.7 "Manrope",sans-serif}
+@media(max-width:600px){
+ .journal-place-row{grid-template-columns:28px minmax(0,1fr) 20px;gap:9px;padding:15px 2px}
+ .journal-place-name{font-size:21px}
+ .journal-place-region{grid-column:2;grid-row:2;text-align:left;margin-top:-5px;font-size:8px}
+ .journal-place-arrow{grid-column:3;grid-row:1/3}
+ .journal-post-grid{gap:10px}
+}
+
+
+/* Moon Room image loading polish */
+.moon-card{background:#22231f;contain:content}
+.moon-card img{background:#22231f;opacity:0;transition:opacity .22s ease,transform .35s ease}
+.moon-card img.is-loaded{opacity:1}
+.moon-card img:not([src]){opacity:0}
+.moon-lightbox figure img{background:#11130f;max-width:min(100%,1100px);max-height:76vh;object-fit:contain}
+.moon-card:focus-visible{outline-offset:3px}
+
+
+/* Accessibility, responsive media and interaction polish */
+button,a{ -webkit-tap-highlight-color: transparent; }
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{max-width:100%;}
+.moon-card{min-height:120px;overflow:hidden}
+.moon-card img{width:100%;height:100%;object-fit:cover}
+.moon-lightbox figure{width:100%;}
+.moon-lightbox figure img{width:auto;height:auto}
+.journal-post-card img{height:auto;min-height:150px}
+@media(max-width:600px){
+ .moon-lightbox{padding:56px 12px 28px}
+ .moon-lightbox figure img{max-width:100%;max-height:70svh}
+ .moon-lightbox figcaption{max-width:90vw;font-size:8px}
+ .moon-lightbox button{width:42px;height:42px}
+ .journal-place-row{min-height:56px}
+}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}
+
+/* Journal locations: grouped by state/region, with short editorial descriptions */
+.journal-region-group{margin-top:26px}
+.journal-region-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 10px;border-bottom:1px solid var(--line);color:var(--accent);font:10px "DM Mono",monospace;letter-spacing:.11em;text-transform:uppercase}
+.journal-region-heading small{color:#8b9186;font:9px "DM Mono",monospace;letter-spacing:.05em}
+.journal-place-row{grid-template-columns:34px minmax(0,1fr) 125px 18px;align-items:start;gap:12px;padding:17px 4px}
+.journal-place-number{padding-top:5px}
+.journal-place-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.journal-place-name{font-size:24px}
+.journal-place-location-line{color:#788078;font:9px "DM Mono",monospace;letter-spacing:.035em}
+.journal-place-summary{max-width:590px;color:#69736b;font:11px/1.65 "Manrope",sans-serif}
+.journal-place-region{padding-top:6px;line-height:1.6}
+.journal-place-detail .journal-place-description{max-width:650px;margin:14px 0 22px;color:#657168;font:14px/1.85 "Manrope",sans-serif}
+.journal-place-detail .journal-place-location{line-height:1.7}
+@media(max-width:760px){
+ .journal-place-row{grid-template-columns:26px minmax(0,1fr) 18px;gap:9px}
+ .journal-place-region{display:none}
+ .journal-place-name{font-size:22px}
+ .journal-place-summary{font-size:10px;line-height:1.6}
+ .journal-place-location-line{font-size:8px}
+}
+
+/* Opening screen: keep the homepage within the first viewport */
+@media (min-width: 761px){
+  html,body{height:100%;}
+  body{height:100svh;overflow:hidden;}
+  .shell{height:100svh;min-height:0;overflow:hidden;}
+  .home{flex:0 0 auto;min-height:0;padding:clamp(24px,4.2vh,48px) 0 clamp(18px,3vh,30px);}
+  .home:after{top:50%;}
+  .feed-section{flex:1 1 auto;min-height:0;overflow:hidden;}
+  .feed-frame{height:clamp(145px,28vh,310px);max-height:none;overflow:auto;}
+  .footer{flex:0 0 35px;}
+}
+@media (max-width:760px){
+  html,body{height:100%;}
+  body{height:100svh;overflow:hidden;}
+  .shell{height:100svh;min-height:0;overflow:hidden;padding-left:18px;padding-right:18px;}
+  .topbar{height:58px;flex:0 0 58px;}
+  .home{flex:0 0 auto;min-height:0;padding:clamp(14px,2.2svh,22px) 0 clamp(12px,1.8svh,18px);gap:10px;}
+  .home:after{width:88px;right:4px;top:48%;opacity:.42;}
+  .home h1{font-size:clamp(42px,10.5vw,58px);line-height:.98;margin:0 0 7px;}
+  .lede{font-size:11px;}
+  .hero-intro{font-size:clamp(10px,2.7vw,11px);line-height:1.48;margin-top:9px;max-width:570px;}
+  .feed-section{flex:1 1 auto;min-height:0;overflow:hidden;padding-top:12px;}
+  .feed-heading{margin-bottom:8px;}
+  .feed-heading h2{font-size:clamp(24px,6vw,30px);}
+  .feed-frame{height:clamp(115px,20svh,190px);min-height:0;max-height:none;overflow:auto;padding:7px;}
+  .feed-frame behold-widget{min-height:100px;}
+  .feed-foot{padding:6px 1px 7px;}
+  .footer{flex:0 0 30px;min-height:30px;padding:4px 0;}
+}
+@media (max-height:700px){
+  .home{padding-top:12px;padding-bottom:10px;}
+  .hero-intro{line-height:1.38;margin-top:7px;}
+  .feed-frame{height:clamp(95px,16svh,135px);}
+}
+
+/* Living Archive: use the available vertical space without leaving a dead gap */
+.feed-section{display:flex;flex-direction:column;min-height:0;}
+.feed-heading{flex:0 0 auto;margin-bottom:9px;}
+.feed-heading h2{font-size:clamp(22px,2.3vw,31px);line-height:1.02;}
+.feed-frame{flex:1 1 auto;height:auto;min-height:0;max-height:none;overflow:auto;}
+.feed-frame behold-widget{min-height:100%;}
+.feed-foot{flex:0 0 auto;padding-top:6px;padding-bottom:6px;}
+@media(max-width:760px){
+  .feed-section{padding-top:9px;}
+  .feed-heading{margin-bottom:6px;}
+  .section-kicker{font-size:7px;}
+  .feed-heading h2{font-size:clamp(21px,5.2vw,27px);margin-top:3px;}
+  .feed-heading>a{font-size:6px;}
+  .feed-frame{flex:1 1 auto;height:auto;min-height:0;max-height:none;padding:6px;}
+  .feed-foot{font-size:6px;padding:5px 1px;}
+}
+
+/* Living Archive: size the feed to its visible content instead of stretching
+   an empty widget panel down toward the mobile navigation. */
+.feed-section{flex:0 0 auto;}
+.feed-frame{flex:0 0 auto;height:clamp(150px,24svh,230px);min-height:0;max-height:none;}
+.feed-frame behold-widget{min-height:0 !important;height:auto;}
+@media(max-width:760px){
+  .feed-section{flex:0 0 auto;}
+  .feed-frame{height:clamp(125px,18svh,165px);flex:0 0 auto;}
+  .feed-frame behold-widget{min-height:0 !important;}
+}
+@media(max-height:700px){
+  .feed-frame{height:clamp(115px,19svh,175px);}
+}
+
+/* Correct Living Archive sizing: let the feed occupy the blank space above the mobile dock. */
+@media (max-width:760px){
+  .feed-section{flex:1 1 0%;min-height:0;display:flex;flex-direction:column;overflow:hidden;}
+  .feed-heading{flex:0 0 auto;}
+  .feed-frame{flex:1 1 0%;height:auto;min-height:0;max-height:none;overflow:auto;}
+  .feed-frame behold-widget{display:block;height:100%;min-height:100% !important;}
+  .feed-foot{flex:0 0 auto;}
+}
+
+/* Keep the Living Archive footer labels visible above the floating mobile dock. */
+@media (max-width:760px){
+  .shell{padding-bottom:calc(112px + env(safe-area-inset-bottom));}
+  .feed-section{
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto;
+    flex:1 1 0%;
+    min-height:0;
+    overflow:hidden;
+  }
+  .feed-heading{min-width:0;}
+  .feed-frame{
+    grid-row:2;
+    min-height:0;
+    height:auto;
+    max-height:none;
+    overflow:auto;
+  }
+  .feed-foot{
+    grid-row:3;
+    position:relative;
+    z-index:2;
+    display:flex;
+    visibility:visible;
+    opacity:1;
+    min-height:24px;
+    align-items:center;
+    padding:6px 1px 7px;
+    font-size:7px;
+    background:transparent;
+  }
+  .feed-foot span{display:inline-block;}
+}
+
+/* Final mobile layout: let the Instagram panel use the available space,
+   while keeping both feed labels and the site footer visible above the dock. */
+@media (max-width:760px){
+  .shell{
+    height:100svh;
+    min-height:0;
+    overflow:hidden;
+    padding-bottom:calc(100px + env(safe-area-inset-bottom));
+  }
+  .home{flex:0 0 auto;}
+  .feed-section{
+    flex:1 1 0%;
+    min-height:0;
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto;
+    overflow:hidden;
+  }
+  .feed-heading{grid-row:1;min-width:0;}
+  .feed-frame{
+    grid-row:2;
+    flex:initial;
+    width:100%;
+    height:100%;
+    min-height:0;
+    max-height:none;
+    overflow:auto;
+  }
+  .feed-frame behold-widget{
+    display:block;
+    min-height:100% !important;
+    height:100%;
+  }
+  .feed-foot{
+    grid-row:3;
+    display:flex;
+    flex:initial;
+    min-height:25px;
+    align-items:center;
+    justify-content:space-between;
+    visibility:visible;
+    opacity:1;
+    padding:5px 1px 6px;
+    font-size:7px;
+    position:relative;
+    z-index:2;
+  }
+  .footer{flex:0 0 30px;margin-top:8px;min-height:30px;padding:4px 0;}
+}
+
+/* Subtle homepage typography increase, preserving the corrected first-screen layout. */
+@media (max-width:760px){
+  .home h1{font-size:clamp(45px,11.1vw,62px);}
+  .lede{font-size:11.5px;}
+  .hero-intro{font-size:clamp(10.4px,2.8vw,11.5px);}
+}
+
+/* Practical lunar tools: phase simulator and live full-moon countdown. */
+
+.moon-countdown{display:block;font:7px "DM Mono",monospace;color:#c6cddd;margin-top:4px;letter-spacing:.02em}
+.moon-simulator{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center;background:#e9e5db;border:1px solid #d7d0c3;padding:18px;margin:0 0 28px}
+.moon-simulator-copy h3{font:500 24px "Cormorant Garamond",serif;margin:5px 0}
+.moon-simulator-copy p{font-size:10px;line-height:1.6;color:#77746c;margin:0 0 12px}
+.moon-simulator-copy strong{display:block;font:500 18px "Cormorant Garamond",serif;color:#34352f}
+.moon-simulator-copy small{font:8px "DM Mono",monospace;color:#77746c}
+.moon-simulator-control{display:flex;flex-direction:column;align-items:center;gap:9px}
+.simulator-moon{width:82px;aspect-ratio:1;border-radius:50%;background:#292d38;box-shadow:0 0 24px #77777730,inset -8px -5px 15px #77766b55;position:relative;overflow:hidden}
+.simulator-moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 35% 32%,#aaa99e 0 3%,transparent 4%),radial-gradient(ellipse at 64% 55%,#aaa99e 0 5%,transparent 6%),radial-gradient(ellipse at 45% 72%,#aaa99e 0 4%,transparent 5%),radial-gradient(ellipse at 70% 25%,#b9b8ad 0 7%,transparent 8%);opacity:.65}
+.moon-simulator-control label{width:100%;display:flex;justify-content:space-between;font:8px "DM Mono",monospace;color:#77746c}
+.moon-simulator-control input{width:100%;accent-color:#426c68}
+.moon-slider-ends{width:100%;display:flex;justify-content:space-between;font:7px "DM Mono",monospace;color:#8b877d}
+@media(max-width:560px){.moon-simulator{grid-template-columns:1fr 1fr;padding:13px;gap:10px}.moon-simulator-copy h3{font-size:21px}.simulator-moon{width:68px}}
+
+
+/* Mobile performance: avoid continuously compositing large blurred fixed layers. */
+@media(max-width:760px){
+  .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(241,235,221,.98)}
+  .mobile-dock{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(23,44,50,.98)}
+}
+
+
+/* THE VISUAL DIARY — scrapbook-like, editorial and intentionally not a destination directory */
+.diary-opening{position:relative;padding:10px 0 28px}
+.diary-overline{margin:28px 0 9px;color:var(--accent);font:9px "DM Mono",monospace;letter-spacing:.2em}
+.diary-opening h2{max-width:720px;margin:0;font:500 clamp(48px,8vw,86px)/.91 "Cormorant Garamond",serif;letter-spacing:-.035em;color:var(--ink)}
+.diary-opening h2 em{font-weight:400;color:var(--accent)}
+.journal-intro{max-width:540px;margin:22px 0 0;font-size:13px;line-height:1.9;color:#68736b}
+.diary-signoff{display:flex;justify-content:space-between;gap:16px;max-width:700px;margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:#8a8e83;font:8px "DM Mono",monospace;letter-spacing:.1em}
+.diary-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:14px 0 18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.diary-controls-label{flex:0 0 auto;color:#858a80;font:8px "DM Mono",monospace;letter-spacing:.13em}
+.diary-filters{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.diary-filters button{border:1px solid transparent;border-radius:30px;background:transparent;padding:7px 10px;color:#7d857c;font:8px "DM Mono",monospace;letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.diary-filters button:hover,.diary-filters button.active{background:#e7e4d9;border-color:#d9d5c8;color:var(--ink)}
+.diary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:0;border:0}
+.diary-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:330px;overflow:hidden;padding:0 18px 17px;border:1px solid rgba(65,78,67,.12);background:#e7e0d2;text-align:left;color:var(--ink);cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.diary-card:hover,.diary-card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px rgba(36,49,40,.10)}
+.diary-card-art{position:relative;display:block;height:154px;margin:0 -18px 16px;overflow:hidden;background:linear-gradient(145deg,#d8cdb8,#a7b1a0)}
+.diary-card-art:before,.diary-card-art:after,.diary-card-art i,.diary-card-art b,.diary-card-art em{content:"";position:absolute;display:block}
+.diary-card-art:before{inset:0;background:linear-gradient(165deg,transparent 48%,rgba(255,255,255,.16) 49%,transparent 50%),radial-gradient(ellipse at 76% 24%,rgba(255,255,255,.38),transparent 24%)}
+.diary-card-art:after{left:-5%;right:-5%;bottom:-30%;height:80%;border-radius:50% 50% 0 0;background:rgba(49,77,68,.27);transform:rotate(-5deg)}
+.diary-card-art i{left:-8%;bottom:-45%;width:75%;height:100%;border-radius:50% 50% 0 0;background:rgba(48,76,67,.38);transform:rotate(13deg)}
+.diary-card-art b{right:-8%;bottom:-58%;width:76%;height:100%;border-radius:50% 50% 0 0;background:rgba(177,153,117,.42);transform:rotate(-17deg)}
+.diary-card-art em{top:22%;left:17%;width:32px;height:32px;border-radius:50%;background:rgba(246,239,220,.65);box-shadow:0 0 32px rgba(246,239,220,.38)}
+.diary-card-art small{position:absolute;right:13px;top:12px;color:rgba(255,255,255,.75);font:9px "DM Mono",monospace;letter-spacing:.1em}
+.diary-card.coast .diary-card-art{background:linear-gradient(180deg,#d2c5ad 0%,#aab5ac 49%,#7e9890 50%,#59766f 100%)}
+.diary-card.coast .diary-card-art:after{bottom:-52%;height:90%;background:rgba(222,211,186,.34)}
+.diary-card.forest .diary-card-art{background:linear-gradient(145deg,#b8bba1,#647f6e)}
+.diary-card.forest .diary-card-art i{background:rgba(34,65,53,.56);width:100%;height:110%;bottom:-65%}
+.diary-card.stone .diary-card-art{background:linear-gradient(145deg,#d2c1a6,#8e9184)}
+.diary-card.stone .diary-card-art em{width:58px;height:58px;left:62%;top:12%;opacity:.55}
+.diary-card.sky .diary-card-art{background:linear-gradient(145deg,#b6c2bf,#e0d3b8)}
+.diary-card.sky .diary-card-art:after{background:rgba(80,108,104,.23)}
+.diary-card.dune .diary-card-art{background:linear-gradient(145deg,#d9c5a6,#a88e70)}
+.diary-card-meta{display:flex;justify-content:space-between;gap:8px;color:#7e8579;font:7px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.diary-card-title{display:block;margin:11px 0 3px;font:500 clamp(24px,3vw,32px)/1.02 "Cormorant Garamond",serif;color:#283b36}
+.diary-card-place{color:#788078;font:8px "DM Mono",monospace;letter-spacing:.04em}
+.diary-card-note{display:-webkit-box;overflow:hidden;margin-top:10px;color:#69736b;font:10px/1.65 "Manrope",sans-serif;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.diary-card-open{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px;color:#567169;font:8px "DM Mono",monospace;letter-spacing:.1em}
+.diary-card-open b{font-size:14px;font-weight:400}
+.diary-card-wide{grid-column:span 2;min-height:290px}
+.diary-card-wide .diary-card-art{height:190px}
+.diary-card-tall{min-height:380px}
+.diary-card-tall .diary-card-art{height:205px}
+.diary-detail{margin-top:26px;padding:22px 0 0;border-top:1px solid var(--line)}
+.diary-detail-heading{padding:12px 0 5px}
+.diary-detail-heading h3{margin:17px 0 6px;font:500 clamp(48px,8vw,76px)/.95 "Cormorant Garamond",serif;color:var(--ink)}
+.diary-title-period{color:var(--accent)}
+.diary-detail .journal-place-description{max-width:610px;margin:20px 0;color:#68736b;font:14px/1.9 "Manrope",sans-serif}
+.diary-detail-rule{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#838a80;font:8px "DM Mono",monospace;letter-spacing:.1em}
+.diary-moments{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:10px}
+.diary-moment-link{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font:13px "Cormorant Garamond",serif}
+.diary-moment-index{color:#8a9187;font:8px "DM Mono",monospace}
+.diary-moment-link b{color:var(--accent);font-size:14px;font-weight:400}
+.diary-no-posts{max-width:540px;padding:20px 0;color:#798177;font:italic 19px/1.6 "Cormorant Garamond",serif}
+.journal-edit-note{margin:30px 0 0;padding-top:13px;border-top:1px solid var(--line);color:#8b9085;font:8px/1.8 "DM Mono",monospace;letter-spacing:.1em}
+@media(max-width:600px){
+ .diary-opening{padding-top:2px}
+ .diary-opening h2{font-size:clamp(48px,13vw,68px)}
+ .diary-signoff{font-size:7px}
+ .diary-controls{display:block}
+ .diary-controls-label{display:block;margin-bottom:10px}
+ .diary-filters{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+ .diary-filters button{white-space:nowrap;flex:0 0 auto}
+ .diary-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .diary-card{min-height:285px;padding:0 11px 13px}
+ .diary-card-art{height:120px;margin:0 -11px 12px}
+ .diary-card-wide{grid-column:span 2;min-height:270px}
+ .diary-card-wide .diary-card-art{height:155px}
+ .diary-card-tall{min-height:330px}
+ .diary-card-tall .diary-card-art{height:160px}
+ .diary-card-meta{font-size:6px;letter-spacing:.03em}
+ .diary-card-title{font-size:23px}
+ .diary-card-place{font-size:7px}
+ .diary-card-note{font-size:9px;-webkit-line-clamp:3}
+ .diary-card-open{font-size:7px}
+ .diary-moments{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.diary-card,.diary-filters button{transition:none}}
+
+
+/* MOBILE-FIRST JOURNAL REBUILD: calm, photo-led and consistent */
+.diary-opening{padding:4px 0 24px}
+.diary-overline{margin:20px 0 8px}
+.diary-opening h2{font-size:clamp(44px,7vw,76px);line-height:.96;max-width:700px}
+.diary-opening .journal-intro{max-width:570px;margin-top:16px;font-size:13px;line-height:1.8}
+.diary-signoff{margin-top:24px}
+.diary-controls{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:10px 0 18px}
+.diary-controls-label{display:block}
+.diary-filters{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 0 5px}
+.diary-filters::-webkit-scrollbar{display:none}
+.diary-filters button{flex:0 0 auto;white-space:nowrap}
+.diary-grid,.journal-place-list.diary-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px 14px;margin:0;padding:0;border:0}
+.diary-card{display:flex!important;position:relative;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0!important;height:100%;padding:0 0 15px!important;overflow:hidden;border:1px solid rgba(51,67,59,.13)!important;border-radius:3px!important;background:#eee9dd!important;box-shadow:none!important;text-align:left;white-space:normal;transform:none!important}
+.diary-card:hover,.diary-card:focus-visible{box-shadow:0 8px 24px rgba(30,46,38,.09)!important;transform:translateY(-2px)!important}
+.diary-card-photo{position:relative;display:block;width:100%;aspect-ratio:1.16/1;overflow:hidden;background:#d9d4c7}
+.diary-card-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s ease}
+.diary-card:hover .diary-card-image{transform:scale(1.035)}
+.diary-photo-number{position:absolute;right:9px;top:9px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:rgba(242,237,224,.88);color:#33473f;font:8px "DM Mono",monospace}
+.diary-card-image-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:130px;background:linear-gradient(145deg,#d6cdbb,#aeb9a9);color:#59685c;font:8px "DM Mono",monospace;letter-spacing:.12em}
+.diary-card-meta{display:flex;justify-content:space-between;gap:6px;margin:12px 12px 0;color:#788176;font:7px "DM Mono",monospace;letter-spacing:.045em;line-height:1.5}
+.diary-card-meta span:last-child{text-align:right}
+.diary-card-title{display:block;margin:8px 12px 0;color:#293d36;font:500 clamp(22px,3vw,30px)/1 "Cormorant Garamond",serif;overflow-wrap:anywhere}
+.diary-card-place{display:block;margin:5px 12px 0;color:#81877d;font:7px "DM Mono",monospace;line-height:1.5;letter-spacing:.035em}
+.diary-card-note{display:-webkit-box;margin:9px 12px 0;overflow:hidden;color:#687269;font:9px/1.6 "Manrope",sans-serif;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.diary-card-open{display:flex;justify-content:space-between;align-items:center;margin:12px 12px 0;padding-top:9px;border-top:1px solid rgba(70,83,73,.15);color:#567169;font:7px "DM Mono",monospace;letter-spacing:.09em}
+.diary-card-open b{font-size:13px;font-weight:400}
+.diary-card-wide{grid-column:span 2;display:grid!important;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;column-gap:0;align-items:stretch}
+.diary-card-wide .diary-card-photo{grid-row:1 / span 6;grid-column:1;aspect-ratio:auto;min-height:230px;height:100%}
+.diary-card-wide .diary-card-meta{grid-column:2;margin:16px 14px 0}
+.diary-card-wide .diary-card-title{grid-column:2;font-size:clamp(25px,4vw,36px);margin:12px 14px 0}
+.diary-card-wide .diary-card-place,.diary-card-wide .diary-card-note,.diary-card-wide .diary-card-open{grid-column:2;margin-left:14px;margin-right:14px}
+.diary-card-wide .diary-card-open{align-self:end}
+.diary-detail{margin-top:28px;padding:22px 0 0;border-top:1px solid var(--line)}
+.diary-detail-photo{margin:20px 0 0}
+.diary-detail-photo img{display:block;width:100%;max-height:520px;aspect-ratio:16/9;object-fit:cover;background:#e3dece}
+.diary-detail-photo figcaption{margin-top:8px;color:#858b80;font:8px "DM Mono",monospace;letter-spacing:.08em}
+.diary-detail-photo figcaption a{color:#60766a;text-decoration:underline;text-underline-offset:3px}
+.diary-detail-heading h3{overflow-wrap:anywhere}
+.diary-detail .journal-place-description{max-width:620px;font-size:13px}
+.diary-back,.journal-back{display:inline-flex;align-items:center;gap:8px;min-height:36px;border:1px solid rgba(58,77,66,.2);border-radius:2px;background:transparent;padding:8px 12px;color:#52685d;font:8px "DM Mono",monospace;letter-spacing:.08em}
+.diary-no-posts{max-width:540px;padding:20px 0;color:#798177;font:italic 19px/1.6 "Cormorant Garamond",serif}
+@media(max-width:600px){
+ .diary-opening h2{font-size:clamp(43px,12vw,61px);line-height:.94}
+ .diary-opening .journal-intro{font-size:12px;line-height:1.75}
+ .diary-signoff{gap:10px;font-size:6px;line-height:1.6}
+ .diary-grid,.journal-place-list.diary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
+ .diary-card{padding-bottom:11px!important}
+ .diary-card-photo{aspect-ratio:.92/1}
+ .diary-card-meta{display:block;margin:9px 9px 0;font-size:6px;line-height:1.55}
+ .diary-card-meta span{display:block}
+ .diary-card-meta span:last-child{text-align:left;margin-top:2px}
+ .diary-card-title{font-size:clamp(19px,5.8vw,25px);margin:7px 9px 0;line-height:.98}
+ .diary-card-place{margin:5px 9px 0;font-size:6px;line-height:1.45}
+ .diary-card-note{margin:7px 9px 0;font-size:8px;line-height:1.5;-webkit-line-clamp:3}
+ .diary-card-open{margin:9px 9px 0;padding-top:7px;font-size:6px}
+ .diary-card-wide{grid-template-columns:1fr;grid-template-rows:auto auto}
+ .diary-card-wide .diary-card-photo{grid-column:1;grid-row:auto;aspect-ratio:1.65/1;min-height:0;height:auto}
+ .diary-card-wide .diary-card-meta,.diary-card-wide .diary-card-title,.diary-card-wide .diary-card-place,.diary-card-wide .diary-card-note,.diary-card-wide .diary-card-open{grid-column:1;margin-left:9px;margin-right:9px}
+ .diary-card-wide .diary-card-meta{margin-top:9px}
+ .diary-detail-heading h3{font-size:48px}
+ .diary-detail-photo img{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){.diary-card-image{transition:none}}
+
+
+/* RESTORED ORIGINAL HOMEPAGE — normal document scrolling on every screen */
+html, body { height: auto !important; min-height: 100% !important; overflow-x: hidden !important; overflow-y: auto !important; }
+body { display: block !important; }
+.shell { height: auto !important; min-height: 100svh !important; overflow: visible !important; display: flex; flex-direction: column; }
+.home { flex: 0 0 auto !important; min-height: 0 !important; height: auto !important; overflow: visible !important; }
+.feed-section { flex: 0 0 auto !important; min-height: 0 !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+.feed-frame { height: auto !important; min-height: 150px; max-height: none !important; overflow: visible !important; }
+.feed-frame behold-widget { display: block; height: auto !important; min-height: 130px !important; }
+.footer { flex: 0 0 auto !important; }
+
+
+/* Quiet editorial text link beneath the homepage introduction */
+.hero-more-link{display:inline-flex;align-items:baseline;gap:4px;margin-top:14px;padding:0;border:0;background:transparent;color:var(--accent);font:500 13px "Manrope",sans-serif;letter-spacing:0;cursor:pointer;transition:color .2s ease,gap .2s ease}
+.hero-more-link span{font:inherit;font-size:13px;color:inherit}
+.hero-more-link:hover{color:var(--ink);gap:7px}
+.hero-more-link:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+@media(max-width:650px){.hero-more-link{margin-top:12px;font-size:12px}}
+
+
+/* Public Google Drive moon archive embed */
+.drive-moon-archive{margin:34px 0 12px;padding-top:22px;border-top:1px solid #d5d0c5}
+.drive-moon-heading{margin-bottom:8px}
+.drive-archive-link{font:8px "DM Mono",monospace;letter-spacing:.1em;color:#8c6654;border-bottom:1px solid #b9a99a;padding-bottom:4px;white-space:nowrap}
+.drive-archive-intro{font:12px/1.7 "Manrope",sans-serif;color:#77746c;margin:0 0 14px}
+.drive-archive-frame{width:100%;height:500px;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at 18% 12%,#f7efdf 0%,transparent 48%),linear-gradient(135deg,#e6dcc8 0%,#d9d0bd 52%,#eee6d6 100%);border:1px solid #c9bda8;box-shadow:inset 0 0 35px #7c6b5020,0 12px 28px #172c3212}
+.drive-archive-frame:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.28;background:repeating-linear-gradient(0deg,transparent 0 31px,#b6a88f18 32px),radial-gradient(circle at 85% 80%,#fff8 0 1px,transparent 2px);background-size:auto,18px 18px}
+.drive-archive-frame iframe{display:block;width:100%;height:100%;border:0;background:transparent;mix-blend-mode:multiply;filter:saturate(.92) contrast(.97)}
+.drive-archive-note{font:8px/1.7 "DM Mono",monospace;letter-spacing:.04em;color:#8b877d;margin:9px 0 0}
+@media(max-width:560px){.drive-moon-archive{margin-top:26px;padding-top:18px}.drive-archive-frame{height:400px;border-color:#c4b79f;box-shadow:inset 0 0 24px #7c6b5020,0 8px 18px #172c3210}.drive-archive-link{font-size:7px}.drive-archive-intro{font-size:11px}}
+
+
+/* Atlas Journal finishing touches */
+.hero-journal-cta{margin-left:18px}
+.colophon-link{margin-left:10px;padding:0;border:0;border-bottom:1px solid #9aab91;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.journal-photo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 0}
+.journal-photo-gallery .diary-detail-photo{min-width:0;margin:0}
+.journal-photo-open{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.journal-photo-gallery .diary-detail-photo img{width:100%;height:100%;max-height:420px;aspect-ratio:4/3;object-fit:cover}
+.journal-photo-gallery .diary-detail-photo figcaption{font:8px/1.5 "DM Mono",monospace;color:#858b80;margin-top:7px}
+.journal-photo-gallery .diary-detail-photo figcaption a{color:#60766a;text-decoration:underline;text-underline-offset:3px}
+.journal-photo-lightbox{position:fixed;inset:0;z-index:1200;display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;gap:12px;padding:48px 24px;background:rgba(15,24,25,.96)}
+.journal-photo-lightbox[hidden]{display:none}
+.journal-photo-lightbox figure{margin:0;min-width:0;text-align:center}
+.journal-photo-lightbox img{display:block;max-width:100%;max-height:78vh;margin:auto;object-fit:contain}
+.journal-photo-lightbox figcaption{margin-top:12px;color:#eee7d8;font:10px/1.5 "DM Mono",monospace;letter-spacing:.06em}
+.journal-photo-lightbox button{border:1px solid #eee7d855;background:#eee7d811;color:#f1ebdd;cursor:pointer}
+.journal-photo-lightbox .journal-photo-close{position:absolute;top:18px;right:20px;width:42px;height:42px;font-size:26px}
+.journal-photo-lightbox .journal-photo-prev,.journal-photo-lightbox .journal-photo-next{width:44px;height:54px;font-size:32px}
+@media(max-width:600px){.hero-journal-cta{margin-left:0;display:flex}.journal-photo-gallery{grid-template-columns:1fr}.journal-photo-lightbox{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;padding:58px 8px 28px}.journal-photo-lightbox .journal-photo-prev,.journal-photo-lightbox .journal-photo-next{width:32px;height:46px}}
+
+/* Journal multi-photo gallery and full-screen viewer: explicit, resilient layout. */
+.journal-photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(12px,2vw,20px);width:100%;margin:24px 0 30px;align-items:start}
+.journal-photo-gallery .diary-detail-photo{display:flex;flex-direction:column;min-width:0;margin:0;overflow:hidden}
+.journal-photo-open{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;line-height:0}
+.journal-photo-gallery .diary-detail-photo img{display:block;width:100%;height:auto;max-height:440px;aspect-ratio:4/3;object-fit:cover;transition:transform .35s ease}
+.journal-photo-open:hover img{transform:scale(1.025)}
+.journal-photo-gallery .diary-detail-photo figcaption{padding:7px 2px 0;font:8px/1.6 "DM Mono",monospace;color:#858b80;overflow-wrap:anywhere}
+.journal-photo-gallery .diary-detail-photo figcaption a{color:#60766a;text-decoration:underline;text-underline-offset:3px}
+.journal-photo-lightbox{position:fixed;inset:0;z-index:1200;display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;justify-items:center;gap:12px;padding:58px 24px 28px;background:rgba(15,24,25,.97);color:#f1ebdd;overscroll-behavior:contain}
+.journal-photo-lightbox[hidden],.journal-photo-lightbox button[hidden]{display:none!important}
+.journal-photo-lightbox figure{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;max-width:100%;max-height:100%;margin:0;text-align:center}
+.journal-photo-lightbox img{display:block;max-width:100%;max-height:calc(100vh - 125px);width:auto;height:auto;margin:auto;object-fit:contain}
+.journal-photo-lightbox figcaption{margin-top:12px;color:#eee7d8;font:10px/1.6 "DM Mono",monospace;letter-spacing:.06em}
+.journal-photo-lightbox button{display:grid;place-items:center;border:1px solid rgba(238,231,216,.34);border-radius:0;background:rgba(238,231,216,.07);color:#f1ebdd;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.journal-photo-lightbox button:hover{background:rgba(238,231,216,.18);border-color:rgba(238,231,216,.7)}
+.journal-photo-lightbox button:focus-visible{outline:2px solid #c6a77b;outline-offset:4px}
+.journal-photo-lightbox .journal-photo-close{position:absolute;top:18px;right:20px;width:42px;height:42px;font:28px/1 Manrope,sans-serif}
+.journal-photo-lightbox .journal-photo-prev,.journal-photo-lightbox .journal-photo-next{width:44px;height:54px;font:32px/1 "Cormorant Garamond",serif}
+.journal-photo-lightbox .journal-photo-prev{grid-column:1;grid-row:1}
+.journal-photo-lightbox .journal-photo-next{grid-column:3;grid-row:1}
+@media(max-width:600px){.journal-photo-gallery{grid-template-columns:1fr;gap:18px}.journal-photo-lightbox{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;padding:62px 8px 24px}.journal-photo-lightbox img{max-height:calc(100vh - 145px)}.journal-photo-lightbox .journal-photo-prev,.journal-photo-lightbox .journal-photo-next{width:32px;height:46px}.journal-photo-lightbox .journal-photo-close{top:12px;right:12px;width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.journal-photo-gallery .diary-detail-photo img,.journal-photo-lightbox button{transition:none}}
+
+/* Persistent site-wide theme switch */
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--line);background:transparent;color:var(--fg);font:8px "DM Mono",monospace;letter-spacing:.1em;cursor:pointer;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.theme-toggle-icon{font:16px/1 "Manrope",sans-serif}
+.top-actions{gap:14px}
+body[data-theme="light"]{--bg:#f1ebdd;--fg:#263b3b;--muted:#77776d;--line:#263b3b30;--accent:#55776b;background:var(--bg);color:var(--fg)}
+body[data-theme="light"] .shell{background:radial-gradient(ellipse at 76% 27%,#fffaf0 0%,#f1ebdd 48%,#e8e0d0 100%)}
+body[data-theme="light"] .topbar,body[data-theme="light"] .feed-section,body[data-theme="light"] .footer{border-color:var(--line)}
+body[data-theme="light"] .brand,body[data-theme="light"] .nav-link,body[data-theme="light"] .hero-copy,body[data-theme="light"] .hero-intro{color:var(--fg)}
+body[data-theme="light"] .lede,body[data-theme="light"] .footer,body[data-theme="light"] .section-kicker{color:#77776d}
+body[data-theme="light"] .follow-link,body[data-theme="light"] .feed-heading>a{color:#526c61;border-color:#9aab91}
+body[data-theme="light"] .explore-trigger{border-color:#263b3b55;color:#263b3b;background:#ffffff30}
+body[data-theme="light"] .modal{background:#fffaf0;color:#263b3b}
+body[data-theme="light"] .modal-top{border-color:#d5cdbd}
+body[data-theme="light"] .modal-brand,body[data-theme="light"] .modal-close{color:#62685f}
+body[data-theme="light"] .prose{color:#62685f}
+body[data-theme="light"] .contact-button{background:#263b3b;color:#f1ebdd;border-color:#263b3b}
+body[data-theme="light"] .contact-card{background:#e8e0d0;border-color:#c9c0ae}
+body[data-theme="light"] .contact-monogram{background:#263b3b}
+body[data-theme="light"] .mobile-dock{background:#f1ebdded;border-color:#263b3b30;box-shadow:0 12px 38px #263b3b20}
+body[data-theme="light"] .dock-item{color:#6e776d}
+body[data-theme="light"] .dock-item.is-active{color:#263b3b}
+body[data-theme="light"] .dock-item.is-active:before{background:#55776b}
+body[data-theme="light"] .page-loader{background:#f1ebdd;color:#263b3b}
+body[data-theme="light"] .loader-line{background:#263b3b25}
+body[data-theme="light"] .loader-line i{background:#55776b}
+@media(max-width:760px){.top-actions{gap:8px}.theme-toggle{padding:8px 9px;font-size:7px}.theme-toggle-icon{font-size:14px}}
+
+/* Complete site-wide theme surfaces: keep both palettes consistent in every panel. */
+html[data-theme="dark"],body[data-theme="dark"]{background:#171815;color:#f1eee6}
+html[data-theme="light"],body[data-theme="light"]{background:#f1ebdd;color:#263b3b}
+body[data-theme="dark"] .modal{background:#22231f;color:#f1eee6;border:1px solid #ffffff20}
+body[data-theme="dark"] .modal-top{border-color:#ffffff24}
+body[data-theme="dark"] .modal-brand,body[data-theme="dark"] .modal-close{color:#b9b5a9}
+body[data-theme="dark"] .prose{color:#c2beb2}
+body[data-theme="dark"] .prose strong{color:#f1eee6}
+body[data-theme="dark"] .panel-link{color:#f1eee6;border-color:#ffffff45}
+body[data-theme="dark"] .contact-button{background:#f1ebdd;color:#22231f;border-color:#f1ebdd}
+body[data-theme="dark"] .contact-card{background:#2c2d27;border-color:#ffffff28}
+body[data-theme="dark"] .contact-monogram{background:#f1ebdd;color:#22231f}
+body[data-theme="dark"] .contact-card small,body[data-theme="dark"] .contact-feedback{color:#b9b5a9}
+body[data-theme="dark"] .secondary-contact{background:transparent;color:#f1ebdd;border-color:#ffffff45}
+body[data-theme="dark"] .secondary-contact:hover{background:#ffffff14}
+body[data-theme="dark"] .menu-panel{background:#22231f;border-color:#ffffff27}
+body[data-theme="dark"] .menu-panel button,body[data-theme="dark"] .menu-panel a{color:#f1eee6}
+body[data-theme="dark"] .diary-card{background:#252720!important;border-color:#ffffff20!important}
+body[data-theme="dark"] .diary-card-title{color:#f1eee6}
+body[data-theme="dark"] .diary-card-meta,body[data-theme="dark"] .diary-card-place,body[data-theme="dark"] .diary-card-note,body[data-theme="dark"] .diary-card-open,body[data-theme="dark"] .journal-edit-note,body[data-theme="dark"] .diary-detail-photo figcaption{color:#b8b7aa}
+body[data-theme="dark"] .diary-card-open{border-color:#ffffff24}
+body[data-theme="dark"] .diary-moment-link,body[data-theme="dark"] .diary-no-posts{color:#e8e4d9}
+body[data-theme="dark"] .diary-controls-label,body[data-theme="dark"] .diary-overline{color:#aaa79d}
+body[data-theme="dark"] .diary-detail{border-color:#ffffff24}
+body[data-theme="dark"] .diary-back,body[data-theme="dark"] .journal-back{color:#e8e4d9;border-color:#ffffff35}
+body[data-theme="dark"] .journal-photo-gallery .diary-detail-photo figcaption{color:#b8b7aa}
+body[data-theme="dark"] .journal-photo-gallery .diary-detail-photo figcaption a{color:#c6a77b}
+body[data-theme="light"] .menu-panel{background:#fffaf0;border-color:#263b3b30;box-shadow:0 18px 50px #263b3b20}
+body[data-theme="light"] .menu-panel button,body[data-theme="light"] .menu-panel a{color:#263b3b;border-color:#263b3b18}
+body[data-theme="light"] .diary-card{background:#eee9dd!important;border-color:rgba(51,67,59,.13)!important}
+body[data-theme="light"] .diary-card-title{color:#293d36}
+body[data-theme="light"] .diary-card-meta,body[data-theme="light"] .diary-card-place,body[data-theme="light"] .diary-card-note,body[data-theme="light"] .diary-card-open,body[data-theme="light"] .journal-edit-note,body[data-theme="light"] .diary-detail-photo figcaption{color:#788176}
+body[data-theme="light"] .diary-detail{border-color:#263b3b30}
+body[data-theme="light"] .journal-photo-gallery .diary-detail-photo figcaption a{color:#526c61}
+body[data-theme="light"] .menu-panel small{color:#77776d}
+body[data-theme="light"] .theme-toggle{color:#263b3b;border-color:#263b3b45}
+body[data-theme="dark"] .theme-toggle{color:#f1eee6;border-color:#ffffff45}
+
+/* FINAL THEME AUDIT — explicit overrides for components that previously kept fixed light colours. */
+html[data-theme="dark"]{color-scheme:dark;--page-bg:#171815;--page-fg:#f1eee6;--surface:#22231f;--surface-2:#2c2d27;--surface-line:#ffffff24;--soft-text:#c2beb2;--link:#c6a77b}
+html[data-theme="light"]{color-scheme:light;--page-bg:#f1ebdd;--page-fg:#263b3b;--surface:#fffaf0;--surface-2:#e8e0d0;--surface-line:#263b3b30;--soft-text:#62685f;--link:#526c61}
+html[data-theme="dark"] body,body[data-theme="dark"]{background:var(--page-bg)!important;color:var(--page-fg)!important}
+html[data-theme="light"] body,body[data-theme="light"]{background:var(--page-bg)!important;color:var(--page-fg)!important}
+html[data-theme="dark"] .shell,body[data-theme="dark"] .shell{background:radial-gradient(ellipse at 76% 27%,#302b24 0%,#1e1f1b 30%,#171815 68%)!important;color:var(--page-fg)!important}
+html[data-theme="light"] .shell,body[data-theme="light"] .shell{background:radial-gradient(ellipse at 76% 27%,#fffaf0 0%,#f1ebdd 48%,#e8e0d0 100%)!important;color:var(--page-fg)!important}
+/* Header, homepage, feed and footer */
+html[data-theme="dark"] .topbar,body[data-theme="dark"] .topbar{background:rgba(23,24,21,.96)!important;border-color:#ffffff24!important}
+html[data-theme="light"] .topbar,body[data-theme="light"] .topbar{background:rgba(241,235,221,.96)!important;border-color:#263b3b30!important}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .nav-link,html[data-theme="dark"] .hero-copy,html[data-theme="dark"] .hero-intro,html[data-theme="dark"] .footer{color:#f1eee6!important}
+html[data-theme="light"] .brand,html[data-theme="light"] .nav-link,html[data-theme="light"] .hero-copy,html[data-theme="light"] .hero-intro,html[data-theme="light"] .footer{color:#263b3b!important}
+html[data-theme="dark"] .lede,html[data-theme="dark"] .section-kicker,html[data-theme="dark"] .aside-index,html[data-theme="dark"] .aside-location{color:#aaa79d!important}
+html[data-theme="light"] .lede,html[data-theme="light"] .section-kicker,html[data-theme="light"] .aside-index,html[data-theme="light"] .aside-location{color:#77776d!important}
+html[data-theme="dark"] .feed-frame{background:#252720!important;color:#f1eee6!important;border-color:#ffffff24!important}
+html[data-theme="light"] .feed-frame{background:#e9e3d6!important;color:#263b3b!important;border-color:#263b3b24!important}
+html[data-theme="dark"] .feed-heading>a,html[data-theme="dark"] .follow-link{color:#d4c7ae!important;border-color:#ffffff40!important}
+html[data-theme="light"] .feed-heading>a,html[data-theme="light"] .follow-link{color:#526c61!important;border-color:#9aab91!important}
+/* Modal, About, Colophon, contact and Explore menu */
+html[data-theme="dark"] .modal,html[data-theme="dark"] .menu-panel{background:#22231f!important;color:#f1eee6!important;border-color:#ffffff24!important}
+html[data-theme="light"] .modal,html[data-theme="light"] .menu-panel{background:#fffaf0!important;color:#263b3b!important;border-color:#263b3b30!important}
+html[data-theme="dark"] .modal-top,html[data-theme="dark"] .photo-note{border-color:#ffffff24!important}
+html[data-theme="light"] .modal-top,html[data-theme="light"] .photo-note{border-color:#d5cdbd!important}
+html[data-theme="dark"] .modal-brand,html[data-theme="dark"] .modal-close,html[data-theme="dark"] .prose,html[data-theme="dark"] .photo-note small{color:#c2beb2!important}
+html[data-theme="light"] .modal-brand,html[data-theme="light"] .modal-close,html[data-theme="light"] .prose,html[data-theme="light"] .photo-note small{color:#62685f!important}
+html[data-theme="dark"] .prose strong,html[data-theme="dark"] .contact-card strong{color:#f1eee6!important}
+html[data-theme="light"] .prose strong,html[data-theme="light"] .contact-card strong{color:#263b3b!important}
+html[data-theme="dark"] .contact-card{background:#2c2d27!important;border-color:#ffffff28!important;color:#f1eee6!important}
+html[data-theme="light"] .contact-card{background:#e8e0d0!important;border-color:#c9c0ae!important;color:#263b3b!important}
+html[data-theme="dark"] .contact-button{background:#f1ebdd!important;color:#22231f!important;border-color:#f1ebdd!important}
+html[data-theme="light"] .contact-button{background:#263b3b!important;color:#f1ebdd!important;border-color:#263b3b!important}
+html[data-theme="dark"] .secondary-contact{background:transparent!important;color:#f1ebdd!important;border-color:#ffffff45!important}
+html[data-theme="light"] .secondary-contact{background:transparent!important;color:#263b3b!important;border-color:#263b3b45!important}
+html[data-theme="dark"] .menu-panel button,html[data-theme="dark"] .menu-panel a{color:#f1eee6!important;border-color:#ffffff18!important}
+html[data-theme="light"] .menu-panel button,html[data-theme="light"] .menu-panel a{color:#263b3b!important;border-color:#263b3b18!important}
+html[data-theme="dark"] .explore-trigger,html[data-theme="dark"] .theme-toggle{color:#f1eee6!important;border-color:#ffffff45!important;background:transparent!important}
+html[data-theme="light"] .explore-trigger,html[data-theme="light"] .theme-toggle{color:#263b3b!important;border-color:#263b3b45!important;background:#ffffff30!important}
+html[data-theme="dark"] .mobile-dock{background:rgba(23,24,21,.97)!important;border-color:#ffffff28!important}
+html[data-theme="light"] .mobile-dock{background:rgba(241,235,221,.97)!important;border-color:#263b3b30!important}
+html[data-theme="dark"] .dock-item{color:#b9b5a9!important}html[data-theme="light"] .dock-item{color:#6e776d!important}
+html[data-theme="dark"] .dock-item.is-active{color:#f1eee6!important}html[data-theme="light"] .dock-item.is-active{color:#263b3b!important}
+/* Journal cards, filters, detail view and captions */
+html[data-theme="dark"] .diary-card{background:#252720!important;border-color:#ffffff20!important;color:#f1eee6!important}
+html[data-theme="dark"] .diary-card-title,html[data-theme="dark"] .diary-detail-heading h3{color:#f1eee6!important}
+html[data-theme="dark"] .diary-card-meta,html[data-theme="dark"] .diary-card-place,html[data-theme="dark"] .diary-card-note,html[data-theme="dark"] .diary-card-open,html[data-theme="dark"] .diary-detail .journal-place-description,html[data-theme="dark"] .diary-detail-photo figcaption,html[data-theme="dark"] .journal-edit-note{color:#b8b7aa!important}
+html[data-theme="dark"] .diary-card-open,html[data-theme="dark"] .diary-detail,html[data-theme="dark"] .diary-detail-rule{border-color:#ffffff24!important}
+html[data-theme="dark"] .diary-card-image-placeholder,html[data-theme="dark"] .journal-post-empty,html[data-theme="dark"] .moon-empty{background:#2c2d27!important;color:#c2beb2!important}
+html[data-theme="dark"] .diary-filters button,html[data-theme="dark"] .diary-back,html[data-theme="dark"] .journal-back{background:#22231f!important;color:#e8e4d9!important;border-color:#ffffff35!important}
+html[data-theme="light"] .diary-card{background:#eee9dd!important;border-color:rgba(51,67,59,.13)!important;color:#263b3b!important}
+html[data-theme="light"] .diary-card-title,html[data-theme="light"] .diary-detail-heading h3{color:#293d36!important}
+html[data-theme="light"] .diary-card-meta,html[data-theme="light"] .diary-card-place,html[data-theme="light"] .diary-card-note,html[data-theme="light"] .diary-card-open,html[data-theme="light"] .diary-detail .journal-place-description,html[data-theme="light"] .diary-detail-photo figcaption,html[data-theme="light"] .journal-edit-note{color:#788176!important}
+html[data-theme="light"] .diary-filters button,html[data-theme="light"] .diary-back,html[data-theme="light"] .journal-back{background:transparent!important;color:#52685d!important;border-color:#263b3b30!important}
+/* Moon Room and Google Drive frame surroundings */
+html[data-theme="dark"] .moon-intro,html[data-theme="dark"] .drive-archive-intro{color:#c2beb2!important}
+html[data-theme="dark"] .moon-simulator{background:#252720!important;border-color:#ffffff24!important;color:#f1eee6!important}
+html[data-theme="dark"] .moon-simulator :is(h1,h2,h3,p,label,small,strong,span,figcaption){color:inherit}
+html[data-theme="dark"] .moon-simulator input,html[data-theme="dark"] .moon-simulator button{color:#f1eee6!important}
+html[data-theme="dark"] .drive-moon-archive{border-color:#ffffff24!important}
+html[data-theme="dark"] .drive-archive-frame{background:linear-gradient(135deg,#252720,#1b211f)!important;border-color:#ffffff24!important;box-shadow:inset 0 0 35px #0004,0 12px 28px #0004!important}
+html[data-theme="dark"] .drive-archive-note{color:#b9b5a9!important}
+html[data-theme="light"] .drive-archive-frame{background:linear-gradient(135deg,#e6dcc8,#eee6d6)!important}
+/* Lightbox remains intentionally dark in both site themes for image viewing. */
+html[data-theme="dark"] .page-loader{background:#171815!important;color:#f1eee6!important}
+html[data-theme="light"] .page-loader{background:#f1ebdd!important;color:#263b3b!important}
+
+/* FINAL CONTRAST PATCH — Explore overlay and homepage hero follow the selected theme. */
+html[data-theme="dark"] .home h1,
+html[data-theme="dark"] .home h1 em,
+html[data-theme="dark"] .hero-copy,
+html[data-theme="dark"] .hero-copy .lede,
+html[data-theme="dark"] .hero-copy .hero-intro,
+body[data-theme="dark"] .home h1,
+body[data-theme="dark"] .home h1 em,
+body[data-theme="dark"] .hero-copy,
+body[data-theme="dark"] .hero-copy .lede,
+body[data-theme="dark"] .hero-copy .hero-intro{color:#f1eee6!important}
+html[data-theme="dark"] .hero-copy .lede,body[data-theme="dark"] .hero-copy .lede{color:#c2beb2!important}
+html[data-theme="dark"] .explore-overlay,body[data-theme="dark"] .explore-overlay{background:#171815!important;color:#f1eee6!important}
+html[data-theme="dark"] .explore-top,body[data-theme="dark"] .explore-top,
+html[data-theme="dark"] .explore-list button,html[data-theme="dark"] .explore-list a,
+body[data-theme="dark"] .explore-list button,body[data-theme="dark"] .explore-list a{border-color:#ffffff28!important}
+html[data-theme="dark"] .explore-brand,html[data-theme="dark"] .explore-close,
+html[data-theme="dark"] .explore-content h2,html[data-theme="dark"] .explore-list span,
+body[data-theme="dark"] .explore-brand,body[data-theme="dark"] .explore-close,
+body[data-theme="dark"] .explore-content h2,body[data-theme="dark"] .explore-list span{color:#f1eee6!important}
+html[data-theme="dark"] .explore-eyebrow,html[data-theme="dark"] .explore-list small,
+html[data-theme="dark"] .explore-list b,html[data-theme="dark"] .explore-bottom,
+body[data-theme="dark"] .explore-eyebrow,body[data-theme="dark"] .explore-list small,
+body[data-theme="dark"] .explore-list b,body[data-theme="dark"] .explore-bottom{color:#b9b5a9!important}
+html[data-theme="dark"] .explore-list button:hover,html[data-theme="dark"] .explore-list a:hover,
+body[data-theme="dark"] .explore-list button:hover,body[data-theme="dark"] .explore-list a:hover{color:#d8c6a5!important}
+
+html[data-theme="light"] .home h1,html[data-theme="light"] .hero-copy,
+body[data-theme="light"] .home h1,body[data-theme="light"] .hero-copy{color:#263b3b!important}
+html[data-theme="light"] .home h1 em,body[data-theme="light"] .home h1 em{color:#55776b!important}
+html[data-theme="light"] .hero-copy .lede,html[data-theme="light"] .hero-copy .hero-intro,
+body[data-theme="light"] .hero-copy .lede,body[data-theme="light"] .hero-copy .hero-intro{color:#52645c!important}
+html[data-theme="light"] .explore-overlay,body[data-theme="light"] .explore-overlay{background:#f1ebdd!important;color:#263b3b!important}
+html[data-theme="light"] .explore-top,body[data-theme="light"] .explore-top,
+html[data-theme="light"] .explore-list button,html[data-theme="light"] .explore-list a,
+body[data-theme="light"] .explore-list button,body[data-theme="light"] .explore-list a{border-color:#263b3b30!important}
+html[data-theme="light"] .explore-brand,html[data-theme="light"] .explore-close,
+html[data-theme="light"] .explore-content h2,html[data-theme="light"] .explore-list span,
+body[data-theme="light"] .explore-brand,body[data-theme="light"] .explore-close,
+body[data-theme="light"] .explore-content h2,body[data-theme="light"] .explore-list span{color:#263b3b!important}
+html[data-theme="light"] .explore-eyebrow,html[data-theme="light"] .explore-list small,
+html[data-theme="light"] .explore-list b,html[data-theme="light"] .explore-bottom,
+body[data-theme="light"] .explore-eyebrow,body[data-theme="light"] .explore-list small,
+body[data-theme="light"] .explore-list b,body[data-theme="light"] .explore-bottom{color:#68756b!important}
+html[data-theme="light"] .explore-close,body[data-theme="light"] .explore-close{border-color:#263b3b55!important}
+html[data-theme="light"] .explore-list button:hover,html[data-theme="light"] .explore-list a:hover,
+body[data-theme="light"] .explore-list button:hover,body[data-theme="light"] .explore-list a:hover{color:#55776b!important}
+
+/* Theme control finishing touches */
+.theme-toggle{min-height:36px;border-radius:2px;justify-content:center;gap:8px;padding:8px 12px;font-size:8px;line-height:1;letter-spacing:.12em}
+.theme-toggle-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;font-size:16px}
+.theme-toggle-label{font:inherit;font-weight:500}
+.theme-toggle:focus-visible,.explore-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+@media(max-width:760px){.theme-toggle{min-height:34px;padding:7px 9px;gap:6px}.theme-toggle-label{font-size:7px}}
+
+/* DARK MODE TEXT CONTRAST — lift muted/navy editorial text onto the dark palette. */
+html[data-theme="dark"] .feed-heading h2,
+html[data-theme="dark"] .moon-section-heading h3,
+html[data-theme="dark"] .drive-moon-heading,
+html[data-theme="dark"] .journal-region-heading,
+html[data-theme="dark"] .diary-detail-heading h3,
+html[data-theme="dark"] .journal-place-name,
+html[data-theme="dark"] .journal-intro,
+html[data-theme="dark"] .moon-journal-note p,
+html[data-theme="dark"] .moon-count,
+html[data-theme="dark"] .moon-hint,
+html[data-theme="dark"] .moon-journal-note span,
+html[data-theme="dark"] .journal-place-description,
+html[data-theme="dark"] .journal-place-summary,
+html[data-theme="dark"] .journal-place-location,
+html[data-theme="dark"] .journal-place-region,
+html[data-theme="dark"] .journal-place-number,
+html[data-theme="dark"] .journal-place-arrow,
+html[data-theme="dark"] .journal-place-detail,
+html[data-theme="dark"] .journal-place-row,
+html[data-theme="dark"] .diary-title-period,
+html[data-theme="dark"] .diary-controls-label,
+html[data-theme="dark"] .diary-overline,
+html[data-theme="dark"] .journal-edit-note,
+html[data-theme="dark"] .drive-archive-intro,
+html[data-theme="dark"] .drive-archive-note {
+  color: #d0cec4 !important;
+}
+html[data-theme="dark"] .feed-heading h2 em,
+html[data-theme="dark"] .moon-section-heading h3 em,
+html[data-theme="dark"] .journal-region-heading em,
+html[data-theme="dark"] .journal-place-name em {
+  color: #d8b98b !important;
+}
+html[data-theme="dark"] .journal-place-name,
+html[data-theme="dark"] .diary-detail-heading h3,
+html[data-theme="dark"] .drive-moon-heading,
+html[data-theme="dark"] .journal-region-heading {
+  color: #f1eee6 !important;
+}
+html[data-theme="dark"] .feed-heading>a,
+html[data-theme="dark"] .hero-more-link,
+html[data-theme="dark"] .drive-archive-link,
+html[data-theme="dark"] .journal-place-copy a,
+html[data-theme="dark"] .journal-place-detail a {
+  color: #d8c6a5 !important;
+}
+html[data-theme="dark"] .feed-heading,
+html[data-theme="dark"] .moon-section-heading,
+html[data-theme="dark"] .journal-region-heading {
+  color: #f1eee6 !important;
+}
+
+
+/* Instagram fallback remains useful if the third-party widget is unavailable. */
+.feed-fallback{margin:9px 2px 0;color:#77786f;font:9px/1.6 "DM Mono",monospace}
+.feed-fallback a,.feed-have-look{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] .feed-fallback{color:#c2beb2}
+html[data-theme="dark"] .feed-fallback a,html[data-theme="dark"] .feed-have-look{color:#d8c6a5}
+html[data-theme="light"] .feed-fallback{color:#68756b}
+html[data-theme="light"] .feed-fallback a,html[data-theme="light"] .feed-have-look{color:#526c61}
+:root{color-scheme:light}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}

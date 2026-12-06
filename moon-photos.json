@@ -1,0 +1,130 @@
+{
+  "photos": [
+    {
+      "src": "moon-archive/20241213_175053.jpg",
+      "title": "Moon — 13 December 2024",
+      "date": "2024-12-13",
+      "phase": "Waxing Gibbous",
+      "illumination_percent": 93,
+      "lunar_age_days": 12.3,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250504_185348.jpg",
+      "title": "Moon — 4 May 2025",
+      "date": "2025-05-04",
+      "phase": "First Quarter",
+      "illumination_percent": 43,
+      "lunar_age_days": 6.7,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250505_183541.jpg",
+      "title": "Moon — 5 May 2025",
+      "date": "2025-05-05",
+      "phase": "First Quarter",
+      "illumination_percent": 53,
+      "lunar_age_days": 7.7,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250517_062726.jpg",
+      "title": "Moon — 17 May 2025",
+      "date": "2025-05-17",
+      "phase": "Waning Gibbous",
+      "illumination_percent": 79,
+      "lunar_age_days": 19.2,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250529_194100.jpg",
+      "title": "Moon — 29 May 2025",
+      "date": "2025-05-29",
+      "phase": "Waxing Crescent",
+      "illumination_percent": 6,
+      "lunar_age_days": 2.2,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250603_184943.jpg",
+      "title": "Moon — 3 June 2025",
+      "date": "2025-06-03",
+      "phase": "First Quarter",
+      "illumination_percent": 48,
+      "lunar_age_days": 7.2,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250605_190832.jpg",
+      "title": "Moon — 5 June 2025",
+      "date": "2025-06-05",
+      "phase": "Waxing Gibbous",
+      "illumination_percent": 69,
+      "lunar_age_days": 9.2,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250614_060026.jpg",
+      "title": "Moon — 14 June 2025",
+      "date": "2025-06-14",
+      "phase": "Waning Gibbous",
+      "illumination_percent": 91,
+      "lunar_age_days": 17.7,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250627_194627.jpg",
+      "title": "Moon — 27 June 2025",
+      "date": "2025-06-27",
+      "phase": "Waxing Crescent",
+      "illumination_percent": 3,
+      "lunar_age_days": 1.7,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250827_190458.jpg",
+      "title": "Moon — 27 August 2025",
+      "date": "2025-08-27",
+      "phase": "Waxing Crescent",
+      "illumination_percent": 14,
+      "lunar_age_days": 3.6,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250908_194727.jpg",
+      "title": "Moon — 8 September 2025",
+      "date": "2025-09-08",
+      "phase": "Full Moon",
+      "illumination_percent": 99,
+      "lunar_age_days": 15.6,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20250908_195033.jpg",
+      "title": "Moon — 8 September 2025",
+      "date": "2025-09-08",
+      "phase": "Full Moon",
+      "illumination_percent": 99,
+      "lunar_age_days": 15.6,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20251006_182613.jpg",
+      "title": "Moon — 6 October 2025",
+      "date": "2025-10-06",
+      "phase": "Full Moon",
+      "illumination_percent": 99,
+      "lunar_age_days": 14.1,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    },
+    {
+      "src": "moon-archive/20251006_182842.jpg",
+      "title": "Moon — 6 October 2025",
+      "date": "2025-10-06",
+      "phase": "Full Moon",
+      "illumination_percent": 99,
+      "lunar_age_days": 14.1,
+      "phase_note": "Approximate, calculated from the filename capture time (India time)."
+    }
+  ]
+}
