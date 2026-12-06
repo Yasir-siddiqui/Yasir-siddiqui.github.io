@@ -167,7 +167,18 @@ function showJournalPlace(place) {
           <span>${escapeHtml(post.caption || 'A moment from this place')}</span>
           <b aria-hidden="true">↗</b>
         </a>`).join('')}</div>`
-    : `<p class="diary-no-posts">This little corner is still taking shape. Photographs, notes, and stories will find their way here soon.</p>`;
+    : `<div class="diary-empty-state" role="note">
+        <svg viewBox="0 0 96 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M58 12a11 11 0 1 0 0 22 13 13 0 0 1 0-22Z" fill="currentColor" fill-opacity=".14"/>
+          <path d="M8 44c6 0 6 3 12 3s6-3 12-3 6 3 12 3 6-3 12-3 6 3 12 3 6-3 12-3"/>
+          <path d="M16 53c4 0 4 2 8 2s4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2"/>
+          <circle cx="80" cy="16" r=".9" fill="currentColor" stroke="none"/>
+          <circle cx="88" cy="26" r=".7" fill="currentColor" stroke="none"/>
+          <circle cx="22" cy="20" r=".8" fill="currentColor" stroke="none"/>
+          <circle cx="34" cy="12" r=".6" fill="currentColor" stroke="none"/>
+        </svg>
+        <p>This little corner is still taking shape. Photographs, notes, and stories will find their way here soon.</p>
+      </div>`;
   panel.innerHTML = `
     <button class="journal-back" type="button" id="journalBack">← BACK TO THE DIARY</button>
     <div class="diary-detail-heading">
@@ -552,5 +563,33 @@ function initMoonRoom(){
     const next = document.body.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(next);
     try { localStorage.setItem('atlas-theme', next); } catch { /* Theme still works for this visit. */ }
+  });
+})();
+
+
+// Back-to-top: reveal after scrolling, smoothly return to top on click.
+(function initBackToTop(){
+  const button = document.querySelector('#backToTop');
+  if (!button) return;
+  const threshold = 400;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+  function update(){
+    button.classList.toggle('is-visible', window.scrollY > threshold);
+    ticking = false;
+  }
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  update();
+  button.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    const firstNav = window.matchMedia('(max-width: 760px)').matches
+      ? document.querySelector('.mobile-dock [data-home]')
+      : document.querySelector('.desktop-nav [data-home]');
+    firstNav?.focus();
   });
 })();
