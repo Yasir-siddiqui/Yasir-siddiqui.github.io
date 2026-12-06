@@ -1028,31 +1028,19 @@ html[data-theme="light"] .feed-fallback a,html[data-theme="light"] .feed-have-lo
    ================================================================ */
 
 
-/* #25 — Footer ribbon: three-region editorial layout */
+/* #25 — Footer ribbon: two-region editorial layout (Y. removed) */
 .footer-ribbon{
   display:grid;
-  grid-template-columns:auto 1fr auto;
+  grid-template-columns:1fr auto;
   align-items:center;
   gap:clamp(18px,3vw,36px);
   padding:clamp(20px,3.2vw,34px) 0 clamp(18px,2.4vw,26px);
   min-height:0;
   font-family:"Manrope",sans-serif;
 }
-.footer-ribbon .footer-brand{
-  line-height:1;
-  font:700 34px "Cormorant Garamond",serif;
-  letter-spacing:-.09em;
-}
-.footer-ribbon .footer-brand a{
-  color:var(--ink);
-  text-decoration:none;
-  transition:color .2s ease;
-}
-.footer-ribbon .footer-brand span{color:var(--accent)}
-.footer-ribbon .footer-brand a:hover{color:var(--accent)}
 .footer-ribbon .footer-note{
   margin:0;
-  max-width:540px;
+  max-width:640px;
   color:#7d8178;
   font:11.5px/1.65 "Manrope",sans-serif;
 }
@@ -1084,8 +1072,6 @@ html[data-theme="light"] .feed-fallback a,html[data-theme="light"] .feed-have-lo
   letter-spacing:.1em;
 }
 /* Theme overrides for #25 */
-html[data-theme="dark"] .footer-ribbon .footer-brand a,
-body[data-theme="dark"] .footer-ribbon .footer-brand a{color:#f1eee6!important}
 html[data-theme="dark"] .footer-ribbon .footer-note,
 body[data-theme="dark"] .footer-ribbon .footer-note{color:#b9b5a9!important}
 html[data-theme="dark"] .footer-ribbon .colophon-link,
@@ -1094,8 +1080,6 @@ html[data-theme="dark"] .footer-ribbon .colophon-link:hover,
 body[data-theme="dark"] .footer-ribbon .colophon-link:hover{color:#f1eee6!important;border-color:#f1eee6!important}
 html[data-theme="dark"] .footer-ribbon .footer-copyright,
 body[data-theme="dark"] .footer-ribbon .footer-copyright{color:#b9b5a9!important}
-html[data-theme="light"] .footer-ribbon .footer-brand a,
-body[data-theme="light"] .footer-ribbon .footer-brand a{color:#263b3b!important}
 html[data-theme="light"] .footer-ribbon .footer-note,
 body[data-theme="light"] .footer-ribbon .footer-note{color:#77776d!important}
 html[data-theme="light"] .footer-ribbon .colophon-link,
@@ -1115,7 +1099,6 @@ body[data-theme="light"] .footer-ribbon .footer-copyright{color:#77776d!importan
     text-align:center;
     gap:14px;
   }
-  .footer-ribbon .footer-brand{font-size:30px}
   .footer-ribbon .footer-note{font-size:11px;max-width:100%}
   .footer-ribbon .footer-actions{justify-content:center;flex-wrap:wrap;gap:12px}
 }
