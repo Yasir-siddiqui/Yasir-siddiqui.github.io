@@ -15,22 +15,26 @@ function hidePageLoader() {
 }
 const yearNode = document.querySelector('#currentYear');
 if (yearNode) yearNode.textContent = String(new Date().getFullYear());
-// Handle both normal loading and scripts executed after the load event.
 if (document.readyState === 'complete') hidePageLoader();
 else window.addEventListener('load', hidePageLoader, { once: true });
 window.setTimeout(hidePageLoader, 3500);
 
-// Load the Instagram embed immediately; it sits directly below the welcome section.
+// Load the Instagram embed immediately; reveal a fallback if it never renders.
 (function loadInstagramWidget() {
-  const feed = document.querySelector('.feed-frame behold-widget');
-  if (!feed || feed.dataset.widgetLoaderRequested) return;
-  feed.dataset.widgetLoaderRequested = 'true';
+  const frame = document.querySelector('.feed-frame');
+  const widget = frame?.querySelector('behold-widget');
+  if (!frame || !widget || widget.dataset.widgetLoaderRequested) return;
+  widget.dataset.widgetLoaderRequested = 'true';
   const script = document.createElement('script');
   script.type = 'module';
   script.src = 'https://w.behold.so/widget.js';
   script.async = true;
   document.head.appendChild(script);
-})();;
+  window.setTimeout(() => {
+    const rendered = widget.shadowRoot || widget.children.length > 0;
+    if (!rendered) frame.classList.add('is-failed');
+  }, 5000);
+})();
 
 function focusableElements(container) {
   return [...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
@@ -387,9 +391,11 @@ function drawMoonDisc(disc, age, illumination, phase) {
  if (!disc) return;
  const waxing = age < SYNODIC_MONTH / 2;
  const shadow = Math.max(0, Math.min(100, (1 - illumination) * 100));
+ const label = `${phase}, ${Math.round(illumination*100)}% illuminated`;
  disc.style.background = `linear-gradient(${waxing ? '90deg' : '270deg'}, #292d38 0 ${shadow}%, #e6e4d9 ${shadow}% 100%)`;
  disc.style.boxShadow = '0 0 32px #d8d5c544,inset -10px -5px 20px #77766b55';
- disc.title = `${phase}, ${Math.round(illumination*100)}% illuminated`;
+ disc.title = label;
+ disc.setAttribute('aria-label', label);
 }
 function initMoonSimulator() {
  const slider = document.querySelector('#moonDaySlider');
