@@ -163,7 +163,7 @@ function showJournalPlace(place) {
           <span>${escapeHtml(post.caption || 'A moment from this place')}</span>
           <b aria-hidden="true">↗</b>
         </a>`).join('')}</div>`
-    : `<p class="diary-no-posts">Some memories are kept quietly. This page can hold more photographs whenever you choose to add them.</p>`;
+    : `<p class="diary-no-posts">This little corner is still taking shape. Photographs, notes, and stories will find their way here soon.</p>`;
   panel.innerHTML = `
     <button class="journal-back" type="button" id="journalBack">← BACK TO THE DIARY</button>
     <div class="diary-detail-heading">
