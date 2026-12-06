@@ -1011,3 +1011,12 @@ html[data-theme="light"] .feed-fallback a,html[data-theme="light"] .feed-have-lo
 :root{color-scheme:light}
 html[data-theme="light"]{color-scheme:light}
 html[data-theme="dark"]{color-scheme:dark}
+
+/* Feed fallback: hide until the widget fails to render. */
+.feed-fallback{display:none;margin:9px 2px 0;color:#77786f;font:9px/1.6 "DM Mono",monospace}
+.feed-frame.is-failed .feed-fallback{display:block}
+.feed-fallback a,.feed-have-look{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] .feed-fallback{color:#c2beb2}
+html[data-theme="dark"] .feed-fallback a,html[data-theme="dark"] .feed-have-look{color:#d8c6a5}
+html[data-theme="light"] .feed-fallback{color:#68756b}
+html[data-theme="light"] .feed-fallback a,html[data-theme="light"] .feed-have-look{color:#526c61}
